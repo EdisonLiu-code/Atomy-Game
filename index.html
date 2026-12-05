@@ -273,12 +273,14 @@
         mascotPos: { x: 64, y: 148 },
         mascotLine: '來到臥室囉！保養不用買整套，先看懂怎麼挑最適合自己的就好。',
         products: [
-          { id: 'p_toner', icon: '💧', img: 'https://image.atomy.com/TW/goods/W00190/org/855/241018000027855.jpg?w=400&h=400', name: '艾多美經典化妝水', brief: '洗完臉後第一步基礎補水，質地清爽好吸收。' },
-          { id: 'p_lotion', icon: '🧴', img: 'https://image.atomy.com/TW/goods/W00196/org/853/241018000027853.jpg?w=400&h=400', name: '艾多美經典乳液', brief: '溫和鎖水，依季節與膚質調整用量。' },
-          { id: 'p_bodylotion', icon: '✨', img: 'https://image.atomy.com/TW/goods/W00645/org/202/240926000025202.jpg?w=400&h=400', name: '艾多美身體乳液', brief: '洗完澡後擦拭全身，減少肌膚乾燥緊繃。' }
+          { id: 'p_evening4', icon: '✨', img: 'https://image.atomy.com/TW/goods/W00355/org/355/thumb_78dc077f-1010-4649-bb34-d3f46415a2f9.jpg?w=400&h=400', name: '艾多美清潔護膚四件組', brief: '最受歡迎的居家做臉組合（卸妝、洗臉、去角質、面膜）。' },
+          { id: 'p_fame5', icon: '💧', img: 'https://image.atomy.com/TW/goods/W00003/org/008/240926000025008.jpg?w=400&h=400', name: '艾多美經典保養五件組', brief: '最主流的日常基礎保濕套組，也可依需求單瓶補貨。' },
+          { id: 'p_mist', icon: '🌹', img: 'https://image.atomy.com/TW/goods/W00295/org/295/thumb_53dc23a4-b512-4a9d-a240-67d9b0c3a152.jpg?w=400&h=400', name: '艾多美玫瑰舒緩噴霧', brief: '冷氣房與睡前輕輕一噴，保濕舒緩又好聞。' },
+          { id: 'p_lip', icon: '💄', img: 'https://image.atomy.com/TW/goods/W00400/org/400/thumb_4c13ec6f-7675-4bcb-b59f-e13a797decc0.jpg?w=400&h=400', name: '艾多美潤色護唇膏', brief: '自然好氣色兼顧滋潤雙唇，床頭與出門隨身必備。' },
+          { id: 'p_bodylotion', icon: '🧴', img: 'https://image.atomy.com/TW/goods/W00645/org/202/240926000025202.jpg?w=400&h=400', name: '艾多美身體乳液', brief: '洗完澡後擦拭全身，清爽不黏膩、告別乾癢。' }
         ],
-        cardTitle: '臥室｜保養簡單就好，不必買整套',
-        cardSummary: '從「艾多美經典化妝水 → 艾多美經典乳液」開始最單純；換新保養品前先在耳後試擦更安心。'
+        cardTitle: '臥室｜主流保養怎麼挑最剛好',
+        cardSummary: '「清潔護膚四件組」與「經典保養五件組」都很受歡迎，可依膚質先從單瓶或「玫瑰舒緩噴霧／潤色護唇膏」輕鬆認識起！'
       },
       {
         id: 'bathroom',
@@ -1041,9 +1043,9 @@
         `;
       } else if (room.id === 'bedroom') {
         const tips = [
-          { id: 'base', title: '💧 艾多美經典化妝水什麼時候擦？', desc: '洗完臉後第一步輕拍補水，幫助後續保養更好吸收。' },
-          { id: 'lotion', title: '🧴 艾多美經典乳液怎麼挑用量？', desc: '基礎保濕從化妝水＋乳液就夠了，依季節乾濕調整用量，不必盲買整套。' },
-          { id: 'body', title: '✨ 艾多美身體乳液什麼時候擦最好？', desc: '洗完澡身體微濕時擦最舒服，敏弱肌換新保養品前先小範圍試擦更安心。' }
+          { id: 'base', title: '✨ 艾多美清潔護膚四件組怎麼用？', desc: '在家就能輕鬆做臉！卸妝與洗面乳每天用，去角質凝膠與剝離式面膜一週用 1～2 次即可。' },
+          { id: 'lotion', title: '💧 艾多美經典保養五件組一定要一次買整套嗎？', desc: '不用喔！整套划算，但若家裡還有剩，也可以只單買自己最缺的化妝水或乳液。' },
+          { id: 'body', title: '🌹 玫瑰舒緩噴霧與潤色護唇膏適合誰？', desc: '怕保養麻煩的人最愛！噴霧一噴就補水、護唇膏一擦就有好氣色，日常非常實用。' }
         ];
         quizHtml = `
           <div class="space-y-3 pt-3 border-t-2 border-[#E6DDD1]">
