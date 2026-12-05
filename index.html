@@ -224,6 +224,16 @@
     <div id="modal-panel" class="modal-in w-full sm:max-w-xl max-h-[90vh] overflow-y-auto bg-white border-t-4 sm:border-4 border-[#0F766E] rounded-t-3xl sm:rounded-3xl shadow-2xl p-5 sm:p-6"></div>
   </div>
 
+  <!-- Product Photo Zoom Lightbox -->
+  <div id="photo-zoom-backdrop" class="hidden fixed inset-0 z-[60] bg-black/75 flex items-center justify-center p-4" onclick="closePhotoZoom()">
+    <div class="modal-in bg-white border-4 border-[#0F766E] rounded-3xl max-w-sm w-full p-5 text-center space-y-3 shadow-2xl" onclick="event.stopPropagation()">
+      <img id="zoom-img" src="" alt="" referrerpolicy="no-referrer" class="w-64 h-64 sm:w-72 sm:h-72 mx-auto object-contain rounded-2xl border-2 border-[#E6DDD1] bg-white p-2" />
+      <div id="zoom-title" class="text-xl font-extrabold text-[#1A1410]"></div>
+      <p id="zoom-desc" class="text-base text-[#473C33] leading-relaxed"></p>
+      <button type="button" onclick="closePhotoZoom()" class="w-full py-3 rounded-2xl text-lg font-extrabold bg-[#1A1410] text-white">✕ 關閉大圖</button>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'atomy_senior_2d_house_v1';
 
@@ -240,15 +250,12 @@
         mascotPos: { x: 64, y: 148 },
         mascotLine: '來到臥室囉！保養不用買整套，先看懂怎麼挑最適合自己的就好。',
         products: [
-          { id: 'p_toner', name: '艾多美經典化妝水', brief: '洗完臉後第一步基礎補水。' },
-          { id: 'p_lotion', name: '艾多美經典乳液', brief: '溫和鎖水，依季節調整用量。' },
-          { id: 'p_sun', name: '艾多美凝萃煥膚防曬乳', brief: '白天出門前的基礎防曬。' },
-          { id: 'p_mist', name: '艾多美玫瑰舒緩噴霧', brief: '乾燥或冷氣房隨時輕噴補水。' },
-          { id: 'p_bodylotion', name: '艾多美身體乳液', brief: '洗完澡後擦拭全身更滋潤。' },
-          { id: 'p_wipe', name: '艾多美玻尿酸深層卸妝濕巾', brief: '台灣製造，輕鬆卸除防曬與彩妝。' }
+          { id: 'p_toner', icon: '💧', img: 'https://image.atomy.com/TW/goods/W00190/org/855/241018000027855.jpg?w=400&h=400', name: '艾多美經典化妝水', brief: '洗完臉後第一步基礎補水，質地清爽好吸收。' },
+          { id: 'p_lotion', icon: '🧴', img: 'https://image.atomy.com/TW/goods/W00196/org/853/241018000027853.jpg?w=400&h=400', name: '艾多美經典乳液', brief: '溫和鎖水，依季節與膚質調整用量。' },
+          { id: 'p_bodylotion', icon: '✨', img: 'https://image.atomy.com/TW/goods/W00645/org/202/240926000025202.jpg?w=400&h=400', name: '艾多美身體乳液', brief: '洗完澡後擦拭全身，減少肌膚乾燥緊繃。' }
         ],
         cardTitle: '臥室｜保養簡單就好，不必買整套',
-        cardSummary: '從「經典化妝水 → 經典乳液（白天加防曬乳）」開始最單純；換新保養品前先在耳後試擦更安心。'
+        cardSummary: '從「艾多美經典化妝水 → 艾多美經典乳液」開始最單純；換新保養品前先在耳後試擦更安心。'
       },
       {
         id: 'bathroom',
@@ -261,11 +268,11 @@
         mascotPos: { x: 260, y: 148 },
         mascotLine: '來到浴室囉！每天早晚都會用的牙刷、牙膏跟洗髮沐浴，照自己舒服的感覺挑就對了。',
         products: [
-          { id: 'p_brush', name: '艾多美牙刷（大型／小型刷頭）', brief: '細軟刷毛，可依口腔大小選刷頭。' },
-          { id: 'p_toothpaste', name: '艾多美蜂膠牙膏', brief: '清甜溫和，每次擠約豌豆大小就夠。' },
-          { id: 'p_shampoo', name: '艾多美洗髮乳', brief: '日常溫和清潔頭皮與髮絲。' },
-          { id: 'p_bodywash', name: '艾多美沐浴乳', brief: '少量即可起泡，洗後清爽舒服。' },
-          { id: 'p_foam', name: '艾多美洗面乳', brief: '質地綿密，擠一點點搓泡泡再洗臉。' }
+          { id: 'p_brush', icon: '🪥', img: 'https://image.atomy.com/TW/goods/W00510/org/920/240926000024920.jpg?w=400&h=400', name: '艾多美牙刷（大型／小型刷頭）', brief: '細軟刷毛，可依口腔大小挑選刷頭。' },
+          { id: 'p_toothpaste', icon: '🌿', img: 'https://image.atomy.com/TW/goods/W00521/org/899/241009000026899.jpg?w=400&h=400', name: '艾多美蜂膠牙膏', brief: '清甜溫和，每次擠約豌豆大小就夠。' },
+          { id: 'p_foam', icon: '🫧', img: 'https://image.atomy.com/TW/goods/W00305/org/305/thumb_c268e25b-da50-45f6-b1ae-5e98a914c80d.jpg?w=400&h=400', name: '艾多美洗面乳', brief: '質地綿密，擠一點點搓泡泡再洗臉。' },
+          { id: 'p_shampoo', icon: '🧴', img: 'https://image.atomy.com/TW/goods/W00605/org/171/240926000025171.jpg?w=400&h=400', name: '艾多美洗髮乳', brief: '日常溫和清潔頭皮與髮絲。' },
+          { id: 'p_bodywash', icon: '🚿', img: 'https://image.atomy.com/TW/goods/W00635/org/210/240926000025210.jpg?w=400&h=400', name: '艾多美沐浴乳', brief: '少量即可起泡，洗後清爽舒服。' }
         ],
         cardTitle: '浴室｜照自己體感挑牙刷與洗沐',
         cardSummary: '牙刷可依嘴巴大小挑小型或大型刷頭，搭配蜂膠牙膏；洗面乳與洗沐用品以洗後舒服不緊繃為優先。'
@@ -281,10 +288,10 @@
         mascotPos: { x: 64, y: 322 },
         mascotLine: '來到客廳囉！全家人常用的衛生紙、益生菌跟貼布都在這裡，快用完再補貨最剛好。',
         products: [
-          { id: 'p_tissue', name: '艾多美環保衛生紙', brief: '家裡每天都要用，快見底再補貨。' },
-          { id: 'p_probiotics', name: '艾多美益生菌', brief: '搭配日常飲食的溫和營養補充。' },
-          { id: 'p_vitc', name: '艾多美維生素C粉', brief: '外食蔬果少時的日常營養補充。' },
-          { id: 'p_patch', name: '艾多美精油貼布', brief: '台灣製造，久坐或家事疲勞時舒緩。' }
+          { id: 'p_tissue', icon: '🧻', img: 'https://image.atomy.com/TW/goods/W18828/org/598/241016000027598.jpg?w=400&h=400', name: '艾多美環保衛生紙', brief: '台灣製造，家裡每天都要用，快見底再補貨。' },
+          { id: 'p_probiotics', icon: '🦠', img: 'https://image.atomy.com/TW/goods/W00160/org/066/250402000039066.jpg?w=400&h=400', name: '艾多美益生菌', brief: '搭配日常飲食的溫和營養補充。' },
+          { id: 'p_vitc', icon: '🍊', img: 'https://image.atomy.com/TW/goods/W00121/org/380/260225000050380.jpg?w=400&h=400', name: '艾多美維生素C粉', brief: '外食蔬果少時的日常營養補充。' },
+          { id: 'p_patch', icon: '🩹', img: 'https://image.atomy.com/TW/goods/W00591/org/125/240926000025125.jpg?w=400&h=400', name: '艾多美精油貼布', brief: '台灣製造，久坐或家事疲勞時日常舒緩。' }
         ],
         cardTitle: '客廳｜有需要再補貨，不為湊免運囤貨',
         cardSummary: '環保衛生紙與日常保健品依家裡實際消耗速度再補貨，絕不為了湊免運多買不需要的東西。'
@@ -300,12 +307,12 @@
         mascotPos: { x: 260, y: 322 },
         mascotLine: '來到廚房囉！洗碗精每天都會碰到雙手，記得濃縮配方只要一點點就很乾淨！',
         products: [
-          { id: 'p_dish', name: '艾多美碗盤蔬果洗潔液', brief: '濃縮溫和配方，少量稀釋就能洗碗。' },
-          { id: 'p_kitchen_towel', name: '艾多美抽取式廚房紙巾', brief: '台灣製造，單手抽取擦水擦油很方便。' },
-          { id: 'p_coffee', name: '艾多美阿拉比卡即溶黑咖啡', brief: '想喝簡單純粹黑咖啡時的常備品。' }
+          { id: 'p_dish', icon: '🫧', img: 'https://image.atomy.com/TW/goods/W00801/org/003/250204000036003.jpg?w=400&h=400', name: '艾多美碗盤蔬果洗潔液', brief: '濃縮溫和配方，少量稀釋就能洗淨碗盤。' },
+          { id: 'p_kitchen_towel', icon: '🧻', img: 'https://image.atomy.com/TW/goods/W90878/org/899/240926000024899.jpg?w=400&h=400', name: '艾多美抽取式廚房紙巾', brief: '台灣製造，單手抽取擦水擦油很方便。' },
+          { id: 'p_handwash', icon: '🧼', img: 'https://image.atomy.com/TW/goods/W00541/org/177/240926000025177.jpg?w=400&h=400', name: '艾多美洗手乳', brief: '備料前後隨時溫和清潔雙手。' }
         ],
         cardTitle: '廚房｜濃縮洗劑少量用更省更溫和',
-        cardSummary: '碗盤蔬果洗潔液屬於濃縮配方，每次只需少量；廚房紙巾與黑咖啡依家裡飲用習慣輕鬆回購即可。'
+        cardSummary: '碗盤蔬果洗潔液屬於濃縮配方，每次只需少量；廚房紙巾與洗手乳依家裡日常消耗輕鬆回購即可。'
       },
       {
         id: 'balcony',
@@ -318,9 +325,9 @@
         mascotPos: { x: 162, y: 492 },
         mascotLine: '來到陽台囉！洗衣精如果家裡還有剩，先用完再換新才不浪費喔！',
         products: [
-          { id: 'p_laundry', name: '艾多美濃縮衣物洗潔液', brief: '濃縮配方可依衣量斟酌用量，換算每次很省。' },
-          { id: 'p_softener', name: '艾多美衣物柔軟精', brief: '依個人對柔軟度與香氣喜好自由搭配。' },
-          { id: 'p_toilet', name: '艾多美浴廁清潔劑', brief: '陽台常備清潔幫手，使用時保持通風。' }
+          { id: 'p_laundry', icon: '🧴', img: 'https://image.atomy.com/TW/goods/W00861/org/946/240926000024946.jpg?w=400&h=400', name: '艾多美濃縮衣物洗潔液', brief: '濃縮配方可依衣量斟酌用量，換算每次很省。' },
+          { id: 'p_powder', icon: '🧺', img: 'https://image.atomy.com/TW/goods/W00828/org/949/240926000024949.jpg?w=400&h=400', name: '艾多美濃縮洗衣粉', brief: '習慣粉狀洗劑的家庭可依衣量適量使用。' },
+          { id: 'p_toilet', icon: '✨', img: 'https://image.atomy.com/TW/goods/W00817/org/817/thumb_7b8906ab-8b84-4ba9-ae79-3da1e81d80f4.png?w=400&h=400', name: '艾多美浴廁清潔劑', brief: '陽台常備清潔幫手，使用時保持通風。' }
         ],
         cardTitle: '陽台｜先用完庫存，再看濃縮單次用量',
         cardSummary: '家裡原本的洗衣精還沒用完就別急著買；比較濃縮衣物洗潔液時，看「每次實際用量」最準確。'
@@ -712,6 +719,21 @@
       render();
     }
 
+    function openPhotoZoom(roomId, prodId) {
+      const room = ROOMS.find(r => r.id === roomId);
+      const prod = room && room.products.find(p => p.id === prodId);
+      if (!prod) return;
+      document.getElementById('zoom-img').src = prod.img;
+      document.getElementById('zoom-img').alt = prod.name;
+      document.getElementById('zoom-title').textContent = prod.name;
+      document.getElementById('zoom-desc').textContent = prod.brief;
+      document.getElementById('photo-zoom-backdrop').classList.remove('hidden');
+    }
+
+    function closePhotoZoom() {
+      document.getElementById('photo-zoom-backdrop').classList.add('hidden');
+    }
+
     function toggleProductWishlist(roomId, prodId) {
       const room = ROOMS.find(r => r.id === roomId);
       const prod = room.products.find(p => p.id === prodId);
@@ -721,9 +743,12 @@
       } else {
         state.wishlist.push({
           id: prod.id,
+          roomId: room.id,
           room: `${room.emoji} ${room.name}`,
           title: prod.name,
-          note: prod.brief
+          note: prod.brief,
+          img: prod.img,
+          icon: prod.icon
         });
       }
       saveState();
@@ -842,13 +867,16 @@
             ` : `
               <div class="space-y-3">
                 ${state.wishlist.map(w => `
-                  <div class="p-4 rounded-2xl bg-[#FFFDF7] border-2 border-[#C9B9A3] flex items-center justify-between gap-3">
-                    <div class="space-y-1">
+                  <div class="p-3.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#C9B9A3] flex items-center gap-3">
+                    ${w.img ? `
+                      <img src="${w.img}" alt="${w.title}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" class="w-20 h-20 rounded-xl border-2 border-[#E6DDD1] bg-white p-1 object-contain shrink-0" />
+                    ` : ''}
+                    <div class="space-y-1 flex-1 min-w-0">
                       <span class="text-sm font-extrabold text-[#0F766E]">${w.room}</span>
-                      <div class="text-lg font-extrabold text-[#1A1410]">${w.title}</div>
+                      <div class="text-base sm:text-lg font-extrabold text-[#1A1410]">${w.title}</div>
                       <p class="text-sm text-[#473C33]">${w.note}</p>
                     </div>
-                    <button type="button" onclick="removeWishlist('${w.id}')" class="px-3.5 py-2 rounded-xl text-sm font-bold border-2 border-[#C9B9A3] bg-white text-[#1A1410] shrink-0">移除</button>
+                    <button type="button" onclick="removeWishlist('${w.id}')" class="px-3 py-2 rounded-xl text-sm font-bold border-2 border-[#C9B9A3] bg-white text-[#1A1410] shrink-0">移除</button>
                   </div>
                 `).join('')}
               </div>
@@ -862,28 +890,53 @@
       const isDone = state.completed.includes(room.id);
 
       const productsHtml = `
-        <div class="space-y-2.5">
-          <h3 class="text-lg font-extrabold text-[#1A1410]">${room.emoji} ${room.name}常見的艾多美商品</h3>
-          <div class="space-y-2.5">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-lg font-extrabold text-[#1A1410]">${room.emoji} ${room.name}代表商品</h3>
+            <span class="text-sm font-bold text-[#0F766E]">點圖片可放大看</span>
+          </div>
+          <div class="space-y-3">
             ${room.products.map(p => {
               const saved = state.wishlist.some(w => w.id === p.id);
               return `
-                <div class="p-3.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#C9B9A3] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                  <div class="space-y-0.5">
-                    <div class="text-base sm:text-lg font-extrabold text-[#1A1410]">${p.name}</div>
-                    <p class="text-sm sm:text-base text-[#473C33]">${p.brief}</p>
-                  </div>
+                <div class="p-3.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#C9B9A3] flex items-center gap-3.5">
+                  <!-- Large Clear Product Photo (Tap to Zoom!) -->
                   <button
                     type="button"
-                    onclick="toggleProductWishlist('${room.id}', '${p.id}')"
-                    class="px-4 py-2.5 rounded-xl text-sm sm:text-base font-extrabold border-2 shrink-0 transition ${
-                      saved
-                        ? 'bg-[#15803D] border-[#15803D] text-white'
-                        : 'bg-white border-[#0F766E] text-[#0F766E]'
-                    }"
+                    onclick="openPhotoZoom('${room.id}', '${p.id}')"
+                    class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border-2 border-[#C9B9A3] bg-white p-1.5 shrink-0 flex items-center justify-center overflow-hidden shadow-sm active:scale-95 transition"
+                    aria-label="放大查看${p.name}商品圖片"
                   >
-                    ${saved ? '✓ 已記補貨本' : '🌿 記補貨本'}
+                    <img
+                      src="${p.img}"
+                      alt="${p.name}"
+                      referrerpolicy="no-referrer"
+                      loading="lazy"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                      class="w-full h-full object-contain"
+                    />
+                    <div style="display:none;" class="w-full h-full items-center justify-center text-4xl">${p.icon}</div>
+                    <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/65 text-white text-xs font-bold">🔍</span>
                   </button>
+
+                  <!-- Large Crisp Text + Action Button -->
+                  <div class="flex-1 min-w-0 space-y-2">
+                    <div>
+                      <div class="text-base sm:text-lg font-extrabold text-[#1A1410] leading-snug">${p.name}</div>
+                      <p class="text-sm sm:text-base text-[#473C33] mt-0.5 leading-snug">${p.brief}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="toggleProductWishlist('${room.id}', '${p.id}')"
+                      class="px-4 py-2 rounded-xl text-sm sm:text-base font-extrabold border-2 transition ${
+                        saved
+                          ? 'bg-[#15803D] border-[#15803D] text-white'
+                          : 'bg-white border-[#0F766E] text-[#0F766E]'
+                      }"
+                    >
+                      ${saved ? '✓ 已記補貨本' : '🌿 記補貨本'}
+                    </button>
+                  </div>
                 </div>
               `;
             }).join('')}
@@ -921,7 +974,7 @@
         const tips = [
           { id: 'dish', title: '🫧 艾多美碗盤蔬果洗潔液怎麼用？', desc: '濃縮溫和配方，每次只需擠一點點稀釋就很乾淨，不咬手又省用量。' },
           { id: 'towel', title: '🧻 艾多美抽取式廚房紙巾好用在哪？', desc: '台灣製造、單手好抽，料理時擦水漬或吸油都很順手。' },
-          { id: 'coffee', title: '☕ 艾多美阿拉比卡即溶黑咖啡怎麼挑？', desc: '喜歡單純黑咖啡很方便，依自己平常喝咖啡的習慣適量飲用即可。' }
+          { id: 'hand', title: '🧼 艾多美洗手乳適合放廚房嗎？', desc: '處理生鮮食材前後隨時按壓洗淨，溫和不乾澀，全家都適用。' }
         ];
         quizHtml = `
           <div class="space-y-3 pt-3 border-t-2 border-[#E6DDD1]">
@@ -957,9 +1010,9 @@
         `;
       } else if (room.id === 'bedroom') {
         const tips = [
-          { id: 'base', title: '① 艾多美經典化妝水 ＋ 經典乳液', desc: '基礎保濕從這兩瓶就夠了，不需要一開始就買一大堆。' },
-          { id: 'sun', title: '② 艾多美凝萃煥膚防曬乳 ＋ 卸妝濕巾', desc: '白天防曬、晚上用玻尿酸深層卸妝濕巾輕鬆擦拭卸淨。' },
-          { id: 'body', title: '③ 艾多美玫瑰舒緩噴霧 ＋ 身體乳液', desc: '換季乾燥時很舒服，敏弱肌用新產品前先小範圍試擦最安心。' }
+          { id: 'base', title: '💧 艾多美經典化妝水什麼時候擦？', desc: '洗完臉後第一步輕拍補水，幫助後續保養更好吸收。' },
+          { id: 'lotion', title: '🧴 艾多美經典乳液怎麼挑用量？', desc: '基礎保濕從化妝水＋乳液就夠了，依季節乾濕調整用量，不必盲買整套。' },
+          { id: 'body', title: '✨ 艾多美身體乳液什麼時候擦最好？', desc: '洗完澡身體微濕時擦最舒服，敏弱肌換新保養品前先小範圍試擦更安心。' }
         ];
         quizHtml = `
           <div class="space-y-3 pt-3 border-t-2 border-[#E6DDD1]">
