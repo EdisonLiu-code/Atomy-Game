@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
   <title>艾多美日常小屋｜大字高對比互動遊戲</title>
-  <meta name="description" content="專為日常會員設計的大字清晰版互動小屋！按住可愛「小芽」拖進客廳、廚房、浴室、臥室、陽台，輕鬆認識每天會用到的艾多美生活好物。" />
+  <meta name="description" content="專為日常會員設計的大字清晰版互動小屋！按住可愛「愛迪生」拖進客廳、廚房、浴室、臥室、陽台，輕鬆認識每天會用到的艾多美生活好物。" />
   <meta property="og:title" content="艾多美日常小屋｜五大居家空間互動遊戲" />
-  <meta property="og:description" content="大字清晰好操作！拖移可愛小芽逛逛家裡 5 個空間，輕鬆認識日常會用到的艾多美生活好物。" />
+  <meta property="og:description" content="大字清晰好操作！拖移可愛愛迪生逛逛家裡 5 個空間，輕鬆認識日常會用到的艾多美生活好物。" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -191,7 +191,7 @@
         type="button"
         onclick="petMascot()"
         class="w-16 h-16 rounded-full bg-white border-2 border-[#0F766E] flex items-center justify-center shrink-0 shadow-sm active:scale-95 transition"
-        aria-label="點一下跟小芽打招呼"
+        aria-label="點一下跟愛迪生打招呼"
       >
         <svg width="52" height="52" viewBox="0 0 60 60" aria-hidden="true">
           <path d="M 30 14 Q 30 3, 20 1 Q 19 11, 30 13" fill="#84CC16" stroke="#064E3B" stroke-width="2" />
@@ -206,9 +206,9 @@
         </svg>
       </button>
       <div class="min-w-0">
-        <div class="text-sm sm:text-base font-extrabold text-[#0F766E]">小芽陪你逛小屋</div>
+        <div class="text-sm sm:text-base font-extrabold text-[#0F766E]">愛迪生陪你逛小屋</div>
         <p id="mascot-speech" class="text-base sm:text-lg font-bold text-[#1A1410] mt-0.5 leading-snug">
-          按住綠色的「小芽」拖進房間，放開就能看裡面的好物喔！
+          按住綠色的「愛迪生」拖進房間，放開就能看裡面的好物喔！
         </p>
       </div>
     </section>
@@ -216,7 +216,7 @@
     <!-- Portrait-First 2D Interactive House (1:1 crisp size on mobile!) -->
     <main class="bg-white border-2 border-[#C9B9A3] rounded-2xl p-2.5 sm:p-4 shadow-sm space-y-3">
       <div class="flex items-center justify-between px-1">
-        <span class="text-base sm:text-lg font-extrabold text-[#1A1410]">👆 按住小芽拖進房間</span>
+        <span class="text-base sm:text-lg font-extrabold text-[#1A1410]">👆 按住愛迪生拖進房間</span>
         <span id="progress-text" class="text-sm sm:text-base font-extrabold px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]">完成 0 / 5 間</span>
       </div>
 
@@ -226,13 +226,13 @@
           viewBox="0 0 420 630"
           class="w-full h-auto rounded-2xl"
           role="img"
-          aria-label="五大居家空間大字版互動小屋，可按住拖移小芽到客廳、廚房、浴室、臥室或陽台"
+          aria-label="五大居家空間大字版互動小屋，可按住拖移愛迪生到客廳、廚房、浴室、臥室或陽台"
         ></svg>
       </div>
 
-      <!-- Easy One-Tap Fallback Buttons (if finger dragging feels tiring, tapping moves 小芽 there too!) -->
+      <!-- Easy One-Tap Fallback Buttons (if finger dragging feels tiring, tapping moves 愛迪生 there too!) -->
       <div class="pt-3 border-t-2 border-[#E6DDD1] space-y-2">
-        <div class="text-sm sm:text-base font-bold text-[#473C33]">也可以直接點下方大按鈕，讓小芽走進房間：</div>
+        <div class="text-sm sm:text-base font-bold text-[#473C33]">也可以直接點下方大按鈕，讓愛迪生走進房間：</div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="room-big-buttons"></div>
       </div>
     </main>
@@ -488,7 +488,7 @@
 
       svg.classList.add('is-dragging');
       try { svg.setPointerCapture(e.pointerId); } catch (err) {}
-      setMascotSpeech('抓到小芽囉！拖到想逛的房間再放開手指 ✨');
+      setMascotSpeech('抓到愛迪生囉！拖到想逛的房間再放開手指 ✨');
       renderHouseSVG();
     }
 
@@ -550,19 +550,19 @@
           openOverlay(targetId);
         }, 260);
       } else {
-        setMascotSpeech('請把小芽放進任一個房間裡再放開喔！');
+        setMascotSpeech('請把愛迪生放進任一個房間裡再放開喔！');
         renderHouseSVG();
       }
     }
 
-    // Direct tap on a room OR bottom big button -> 小芽 smoothly hops into that room first, then opens modal!
+    // Direct tap on a room OR bottom big button -> 愛迪生 smoothly hops into that room first, then opens modal!
     function moveMascotAndOpen(roomId) {
       if (drag.active) return;
       const r = ROOMS.find(rm => rm.id === roomId);
       state.mascotRoom = roomId;
       state.mascotCelebrate = true;
       saveState();
-      setMascotSpeech(`小芽正在走進「${r.emoji} ${r.name}」...`);
+      setMascotSpeech(`愛迪生正在走進「${r.emoji} ${r.name}」...`);
       renderHouseSVG();
       setTimeout(() => {
         state.mascotCelebrate = false;
@@ -637,7 +637,7 @@
         ${ROOMS.map(renderRoomBox).join('')}
 
         <!-- ============================================================= -->
-        <!-- HUGE HIGH-CONTRAST DRAGGABLE CARTOON MASCOT: 小芽             -->
+        <!-- HUGE HIGH-CONTRAST DRAGGABLE CARTOON MASCOT: 愛迪生             -->
         <!-- ============================================================= -->
         <g id="mascot-mover" class="${drag.active ? '' : 'mascot-smooth'}" style="transform: translate(${mx}px, ${my}px);">
           <g class="mascot-handle ${drag.active ? 'mascot-lifted' : (state.mascotCelebrate ? 'mascot-jump' : 'mascot-idle')}" onpointerdown="onMascotPointerDown(event)" style="filter: drop-shadow(0 8px 12px rgba(0,0,0,0.34));">
@@ -733,7 +733,7 @@
         state.completed.push(roomId);
         state.mascotCelebrate = true;
         saveState();
-        setMascotSpeech(`太棒了！你逛完「${room.name}」囉，繼續拖小芽去下一間吧 ✨`);
+        setMascotSpeech(`太棒了！你逛完「${room.name}」囉，繼續拖愛迪生去下一間吧 ✨`);
         setTimeout(() => {
           state.mascotCelebrate = false;
           renderHouseSVG();
@@ -791,7 +791,7 @@
       activeModal = null;
       saveState();
       closeOverlay();
-      setMascotSpeech('已經重新整理好囉！按住小芽拖進房間開始逛吧 🌱');
+      setMascotSpeech('已經重新整理好囉！按住愛迪生拖進房間開始逛吧 🌱');
       render();
     }
 
@@ -863,7 +863,7 @@
                       }
                     </div>
                     <p class="text-base text-[#1A1410] leading-relaxed">
-                      ${ok ? r.cardSummary : `把小芽拖進「${r.name}」就能打開這張生活智慧卡。`}
+                      ${ok ? r.cardSummary : `把愛迪生拖進「${r.name}」就能打開這張生活智慧卡。`}
                     </p>
                   </div>
                 `;
@@ -1084,7 +1084,7 @@
           </div>
 
           <div class="p-3.5 rounded-2xl bg-[#F0FDFA] border-2 border-[#0F766E] text-base font-bold text-[#1A1410]">
-            🌱 小芽說：${room.mascotLine}
+            🌱 愛迪生說：${room.mascotLine}
           </div>
 
           ${productsHtml}
