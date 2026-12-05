@@ -2,11 +2,11 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>日常探索小屋｜五大居家空間 × 艾多美生活好物</title>
-  <meta name="description" content="讓學習像遊戲，讓消費成為探索，讓成長自然發生。跟著卡通夥伴「小芽」逛遍家裡 5 個空間，輕鬆認識日常會用到的艾多美生活好物！" />
+  <meta name="description" content="讓學習像遊戲，讓消費成為探索，讓成長自然發生。按住卡通夥伴「小芽」拖進家裡 5 個空間，輕鬆認識日常會用到的艾多美生活好物！" />
   <meta property="og:title" content="日常探索小屋｜五大居家空間 × 艾多美生活好物" />
-  <meta property="og:description" content="點一點客廳、廚房、浴室、臥室、陽台，跟著卡通夥伴小芽 2 分鐘無壓力認識日常好物！" />
+  <meta property="og:description" content="按住卡通夥伴「小芽」，把牠拖進客廳、廚房、浴室、臥室、陽台，2 分鐘無壓力認識日常好物！" />
   <meta property="og:type" content="website" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -40,12 +40,22 @@
     .soft-warning-bg { background-color: rgba(180, 83, 9, 0.11); }
     .soft-warning-border { border-color: rgba(180, 83, 9, 0.35); }
 
-    .room-zone {
-      cursor: pointer;
-      transition: filter 0.22s ease;
+    #house-svg {
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .room-zone:hover {
-      filter: brightness(1.04) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.14));
+    #house-svg.is-dragging {
+      touch-action: none;
+      cursor: grabbing;
+    }
+
+    .mascot-handle {
+      touch-action: none;
+      cursor: grab;
+    }
+    .mascot-handle:active {
+      cursor: grabbing;
     }
 
     @keyframes pulseOutline {
@@ -56,6 +66,16 @@
       animation: pulseOutline 2.4s ease-in-out infinite;
     }
 
+    @keyframes mascotRing {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.18); opacity: 0.25; }
+    }
+    .mascot-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mascotRing 1.9s ease-in-out infinite;
+    }
+
     @keyframes mascotIdle {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-4px); }
@@ -64,7 +84,6 @@
       transform-box: fill-box;
       transform-origin: center bottom;
       animation: mascotIdle 2.8s ease-in-out infinite;
-      cursor: pointer;
     }
 
     @keyframes mascotJump {
@@ -76,11 +95,18 @@
     .mascot-jump {
       transform-box: fill-box;
       transform-origin: center bottom;
-      animation: mascotJump 0.65s ease-out;
+      animation: mascotJump 0.6s ease-out;
     }
 
-    .mascot-mover {
-      transition: transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
+    .mascot-lifted {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(1.15) translateY(-6px);
+      filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.24));
+    }
+
+    .mascot-smooth {
+      transition: transform 0.5s cubic-bezier(0.34, 1.35, 0.64, 1);
     }
 
     @keyframes swayGentle {
@@ -103,24 +129,24 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
-  <div class="min-h-screen flex flex-col max-w-5xl mx-auto px-3 sm:px-5 py-4 gap-4">
+  <div class="min-h-screen flex flex-col max-w-5xl mx-auto px-2.5 sm:px-5 py-3 sm:py-4 gap-3 sm:gap-4">
     <!-- Top Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-sm">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl soft-primary-bg border soft-primary-border flex items-center justify-center text-lg shrink-0">
           🏠
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold truncate">日常探索小屋｜五大居家空間 × 艾多美生活好物</h1>
-          <p class="text-xs text-[var(--muted-foreground)] truncate">跟著卡通夥伴「小芽」逛遍家裡 5 個空間，輕鬆認識日常會用到的艾多美商品</p>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">按住卡通主角「小芽」拖移到各個房間，放開即可進入探索！</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 flex-wrap">
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
         <button
           type="button"
           onclick="toggleTimeOfDay()"
-          class="px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition flex items-center gap-1.5"
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition flex items-center gap-1"
         >
           <span id="time-icon">☀️</span>
           <span id="time-label">白天日光</span>
@@ -129,20 +155,20 @@
         <button
           type="button"
           onclick="openOverlay('journal')"
-          class="px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition flex items-center gap-1.5"
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition flex items-center gap-1"
         >
           <span>📖</span>
-          <span>生活智慧卡</span>
+          <span>智慧卡</span>
           <span id="badge-journal" class="px-1.5 py-0.5 rounded-full text-xs soft-primary-bg text-[var(--primary)] font-bold">0/5</span>
         </button>
 
         <button
           type="button"
           onclick="openOverlay('wishlist')"
-          class="px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition flex items-center gap-1.5"
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition flex items-center gap-1"
         >
           <span>🌿</span>
-          <span>家中補貨靈感</span>
+          <span>補貨靈感</span>
           <span id="badge-wishlist" class="px-1.5 py-0.5 rounded-full text-xs soft-success-bg text-[var(--success)] font-bold">0</span>
         </button>
 
@@ -151,22 +177,21 @@
           onclick="resetHouse()"
           class="px-2.5 py-1.5 rounded-xl text-xs text-[var(--muted-foreground)] border border-[var(--border)] bg-[var(--background)] hover:text-[var(--foreground)] transition"
         >
-          重置小屋
+          重置
         </button>
       </div>
     </header>
 
     <!-- Companion Speech Bar -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-sm">
-      <div class="flex items-center gap-3 min-w-0">
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-3 shadow-sm">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <button
           type="button"
           onclick="petMascot()"
-          class="w-11 h-11 rounded-full soft-success-bg border soft-success-border flex items-center justify-center shrink-0 hover:scale-105 transition"
-          title="點一下跟小芽打招呼"
-          aria-label="點一下跟卡通夥伴小芽打招呼"
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-full soft-success-bg border soft-success-border flex items-center justify-center shrink-0 hover:scale-105 transition"
+          aria-label="跟小芽打招呼"
         >
-          <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 48 48" aria-hidden="true">
             <path d="M 24 12 Q 24 3, 17 1 Q 16 9, 24 11" fill="#22C55E" />
             <path d="M 24 12 Q 28 2, 35 2 Q 33 10, 24 11" fill="#4ADE80" />
             <ellipse cx="24" cy="29" rx="17" ry="15" fill="#FFFBEB" stroke="#D97706" stroke-width="2" />
@@ -178,43 +203,40 @@
           </svg>
         </button>
         <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <span class="text-xs font-bold text-[var(--primary)]">卡通夥伴・小芽</span>
             <span id="house-progress-pill" class="px-2 py-0.5 rounded-full text-xs soft-primary-bg text-[var(--primary)] font-medium">已探索 0 / 5 個空間</span>
           </div>
           <p id="mascot-speech" class="text-xs sm:text-sm text-[var(--foreground)] mt-0.5 leading-snug">
-            嗨！我是小芽～點點看小屋裡的任何房間，我會跳過去陪你一起認識家裡常用的艾多美生活好物喔！
+            👆 在小屋裡「按住我並拖移」到客廳、廚房、浴室、臥室或陽台，放開就會打開那個空間喔！
           </p>
         </div>
       </div>
-      <button
-        type="button"
-        onclick="openNextRoom()"
-        id="next-room-btn"
-        class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shrink-0"
-      >
-        跟小芽逛客廳 →
-      </button>
     </section>
 
-    <!-- 2D Cutaway 5-Room House Stage -->
-    <main class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2.5 sm:p-4 shadow-sm flex-1 flex flex-col gap-3">
-      <div class="w-full overflow-x-auto">
+    <!-- 2D Cutaway 5-Room House Stage (Full-width fit on mobile for easy dragging!) -->
+    <main class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-2 sm:p-4 shadow-sm flex-1 flex flex-col gap-3">
+      <div class="w-full relative">
         <svg
           id="house-svg"
           viewBox="0 0 940 560"
-          class="w-full min-w-[640px] h-auto rounded-xl select-none"
+          class="w-full h-auto rounded-xl"
           role="img"
-          aria-label="五大居家空間 2D 剖面互動小屋與卡通夥伴小芽"
+          aria-label="五大居家空間 2D 剖面互動小屋，可長按拖移卡通主角小芽至各房間"
         ></svg>
       </div>
 
-      <!-- 5-Room Quick Selector Bar (especially handy on mobile) -->
-      <div class="pt-3 border-t border-[var(--border)] grid grid-cols-2 sm:grid-cols-5 gap-2" id="room-quick-cards"></div>
+      <!-- Bottom Quick Move Bar (moves 小芽 into the room first, then opens modal!) -->
+      <div class="pt-2.5 border-t border-[var(--border)] space-y-1.5">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-0.5">
+          <span>🖐️ 直接按住小屋裡的「小芽」拖進房間，或點下方讓小芽走過去：</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" id="room-quick-cards"></div>
+      </div>
     </main>
 
     <footer class="text-center text-xs text-[var(--muted-foreground)] py-1">
-      認識商品但不強迫消費：有興趣可先記在「家中補貨靈感」，等家裡用完再慢慢決定。
+      認識商品但不強迫消費：有興趣可先記在「補貨靈感」，等家裡用完再慢慢決定。
     </footer>
   </div>
 
@@ -224,7 +246,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'atomy_5rooms_products_public_v1';
+    const STORAGE_KEY = 'atomy_5rooms_drag_public_v1';
 
     const ROOMS = [
       {
@@ -233,8 +255,9 @@
         emoji: '🛋️',
         name: '客廳',
         tagline: '全家共享與日常補給',
-        mascotPos: { x: 422, y: 424 },
-        mascotLine: '客廳是全家人待最久的地方！我們先看看家裡平常的衛生紙、保健補充跟放鬆好物。',
+        bounds: { x1: 62, y1: 308, x2: 494, y2: 504 },
+        mascotPos: { x: 416, y: 418 },
+        mascotLine: '來到客廳囉！這裡是全家人待最久的地方，先看看衛生紙、益生菌跟居家舒緩好物。',
         products: [
           { id: 'p_tissue', name: '艾多美環保衛生紙', tag: '全家消耗品', brief: '日常高頻率使用，家裡快見底前再補最剛好。' },
           { id: 'p_probiotics', name: '艾多美益生菌', tag: '日常營養', brief: '搭配均衡飲食的日常保健選擇，依個人作息補充。' },
@@ -251,7 +274,8 @@
         emoji: '🍳',
         name: '廚房',
         tagline: '餐具潔淨與安心料理',
-        mascotPos: { x: 582, y: 424 },
+        bounds: { x1: 502, y1: 308, x2: 878, y2: 504 },
+        mascotPos: { x: 582, y: 418 },
         mascotLine: '來到廚房囉！洗碗跟備料每天都會碰到雙手，一起看看怎麼挑得安心又省用量。',
         products: [
           { id: 'p_dish', name: '艾多美碗盤蔬果洗潔液', tag: '餐具清潔', brief: '濃縮溫和配方，洗碗與清洗蔬果都能依比例少量使用。' },
@@ -268,8 +292,9 @@
         emoji: '🛁',
         name: '浴室',
         tagline: '口腔清潔與沐浴洗髮',
-        mascotPos: { x: 446, y: 222 },
-        mascotLine: '浴室是每天早晚都會用到的空間！牙刷、牙膏跟洗髮沐浴，最適合從自己的體感挑起。',
+        bounds: { x1: 356, y1: 102, x2: 624, y2: 298 },
+        mascotPos: { x: 446, y: 214 },
+        mascotLine: '進到浴室囉！牙刷、牙膏跟洗髮沐浴每天早晚都會用到，最適合從自己的體感挑起。',
         products: [
           { id: 'p_brush', name: '艾多美牙刷（大型／小型刷頭）', tag: '口腔清潔', brief: '有大小刷頭可選，細軟刷毛適合不同口腔大小與敏感度。' },
           { id: 'p_toothpaste', name: '艾多美蜂膠牙膏', tag: '口腔清潔', brief: '清甜溫和口感，刷牙時擠約豌豆大小就很足夠。' },
@@ -287,8 +312,9 @@
         emoji: '🛏️',
         name: '臥室',
         tagline: '早晚保養與放鬆儀式',
-        mascotPos: { x: 186, y: 222 },
-        mascotLine: '在臥室梳妝台前，保養不用一次買整套！我們先學會看懂瓶身資訊，挑最需要的就好。',
+        bounds: { x1: 62, y1: 102, x2: 348, y2: 298 },
+        mascotPos: { x: 186, y: 214 },
+        mascotLine: '來到臥室梳妝台囉！保養不用一次買整套，我們先學會看懂瓶身資訊，挑最需要的就好。',
         products: [
           { id: 'p_toner', name: '艾多美經典化妝水', tag: '基礎保濕', brief: '洗完臉後的第一步基礎補水。' },
           { id: 'p_lotion', name: '艾多美經典乳液', tag: '日常鎖水', brief: '協助鎖住水分，依季節與膚質調整用量。' },
@@ -307,7 +333,8 @@
         emoji: '🧺',
         name: '陽台',
         tagline: '衣物洗護與居家清潔',
-        mascotPos: { x: 742, y: 222 },
+        bounds: { x1: 632, y1: 102, x2: 878, y2: 298 },
+        mascotPos: { x: 742, y: 214 },
         mascotLine: '陽台微風好舒服～洗衣精跟居家清潔品最容易不小心囤貨，一起來練習聰明判斷！',
         products: [
           { id: 'p_laundry', name: '艾多美濃縮衣物洗潔液', tag: '衣物洗護', brief: '濃縮配方可依每次衣量斟酌用量，換算單次花費更客觀。' },
@@ -321,10 +348,10 @@
     ];
 
     const MASCOT_QUOTES = [
-      '點點看任何一個房間，我會跳過去陪你認識那個空間常用的艾多美商品喔！',
-      '每個商品旁邊都有「記到補貨靈感」小按鈕，有興趣先記著，等家裡用完再慢慢決定～',
-      '不用一次把所有商品背起來！每次只逛一個房間，2 分鐘就能多懂一個生活好物。',
-      '點右上角切換「夜晚點燈」，已經探索過的房間會亮起溫暖燈光喔 🌙'
+      '👆 按住我不要放開，把我拖到你想逛的房間裡再放手喔！',
+      '每個商品旁邊都有「記靈感」小按鈕，有興趣先記著，等家裡用完再慢慢決定～',
+      '不用一次把所有商品背起來！拖我逛一個房間，2 分鐘就能多懂一個生活好物。',
+      '試試把右上角切換成「夜晚點燈」，已經探索過的房間會亮起溫暖燈光喔 🌙'
     ];
 
     const DEFAULT_STATE = {
@@ -345,9 +372,22 @@
     let state = loadState();
     let activeModal = null;
 
-    function clone(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
+    // =========================================================================
+    // DRAG-AND-DROP STATE (Touch + Mouse via Pointer Events)
+    // =========================================================================
+    const drag = {
+      active: false,
+      moved: false,
+      pointerId: null,
+      startClientX: 0,
+      startClientY: 0,
+      x: 416,
+      y: 418,
+      hoverRoomId: null,
+      hintPulse: false
+    };
+
+    function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
     function loadState() {
       try {
@@ -368,13 +408,169 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     }
 
+    function getSvgCoords(e) {
+      const svg = document.getElementById('house-svg');
+      const pt = svg.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return { x: drag.x, y: drag.y };
+      const res = pt.matrixTransform(ctm.inverse());
+      return { x: res.x, y: res.y };
+    }
+
+    function detectRoomAt(cx, cy) {
+      for (const r of ROOMS) {
+        const b = r.bounds;
+        if (cx >= b.x1 && cx <= b.x2 && cy >= b.y1 && cy <= b.y2) {
+          return r.id;
+        }
+      }
+      return null;
+    }
+
+    function onMascotPointerDown(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const svg = document.getElementById('house-svg');
+      const curRoom = ROOMS.find(r => r.id === state.mascotRoom) || ROOMS[0];
+
+      drag.active = true;
+      drag.moved = false;
+      drag.pointerId = e.pointerId;
+      drag.startClientX = e.clientX;
+      drag.startClientY = e.clientY;
+      drag.x = curRoom.mascotPos.x;
+      drag.y = curRoom.mascotPos.y;
+      drag.hoverRoomId = state.mascotRoom;
+
+      svg.classList.add('is-dragging');
+      try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+
+      setMascotSpeech('抓到我囉！把我拖進你想逛的房間再放開手指 ✨');
+      updateMascotVisualOnly();
+    }
+
+    function onSvgPointerMove(e) {
+      if (!drag.active || e.pointerId !== drag.pointerId) return;
+      e.preventDefault();
+
+      const dx = e.clientX - drag.startClientX;
+      const dy = e.clientY - drag.startClientY;
+      if (Math.hypot(dx, dy) > 6) {
+        drag.moved = true;
+      }
+
+      const pt = getSvgCoords(e);
+      // Center mascot body around finger (mascot body center is roughly +28, +34)
+      drag.x = Math.max(40, Math.min(845, pt.x - 28));
+      drag.y = Math.max(85, Math.min(455, pt.y - 34));
+
+      const hovered = detectRoomAt(pt.x, pt.y);
+      if (hovered !== drag.hoverRoomId) {
+        drag.hoverRoomId = hovered;
+        if (hovered) {
+          const r = ROOMS.find(rm => rm.id === hovered);
+          setMascotSpeech(`放開手指就可以進入「${r.emoji} ${r.name}」囉！`);
+        } else {
+          setMascotSpeech('再往房間裡面拖一點，放開就能打開空間視窗喔～');
+        }
+        renderHouseSVG();
+      } else {
+        updateMascotVisualOnly();
+      }
+    }
+
+    function onSvgPointerUp(e) {
+      if (!drag.active || e.pointerId !== drag.pointerId) return;
+      const svg = document.getElementById('house-svg');
+      svg.classList.remove('is-dragging');
+      try { svg.releasePointerCapture(e.pointerId); } catch (err) {}
+
+      const wasMoved = drag.moved;
+      const targetRoomId = drag.hoverRoomId;
+
+      drag.active = false;
+      drag.moved = false;
+      drag.pointerId = null;
+      drag.hoverRoomId = null;
+
+      if (!wasMoved) {
+        // Quick tap on 小芽 -> cute greeting & drag reminder
+        petMascot();
+        return;
+      }
+
+      if (targetRoomId) {
+        // Dropped into a room! Land 小芽 in that room, celebrate briefly, then open modal!
+        state.mascotRoom = targetRoomId;
+        state.mascotCelebrate = true;
+        saveState();
+        const r = ROOMS.find(rm => rm.id === targetRoomId);
+        setMascotSpeech(r.mascotLine);
+        renderHouseSVG();
+        setTimeout(() => {
+          state.mascotCelebrate = false;
+          renderHouseSVG();
+          openOverlay(targetRoomId);
+        }, 280);
+      } else {
+        // Dropped outside rooms -> snap back gently
+        setMascotSpeech('哎呀沒放進房間裡～再按住我一次，拖進任一個房間放開喔！');
+        renderHouseSVG();
+      }
+    }
+
+    function updateMascotVisualOnly() {
+      const mover = document.getElementById('mascot-mover');
+      if (mover) {
+        mover.style.transform = `translate(${drag.x}px, ${drag.y}px)`;
+      }
+      const body = document.getElementById('mascot-body-group');
+      if (body && drag.active) {
+        body.setAttribute('class', 'mascot-lifted');
+      }
+    }
+
+    // Gentle cue when tapping a room directly without dragging 小芽
+    function onRoomDirectTap(roomId) {
+      if (drag.active) return;
+      const r = ROOMS.find(rm => rm.id === roomId);
+      drag.hintPulse = true;
+      setMascotSpeech(`想逛「${r.emoji} ${r.name}」嗎？按住發光的小芽，把牠拖進${r.name}裡就會打開視窗喔！`);
+      renderHouseSVG();
+      setTimeout(() => {
+        drag.hintPulse = false;
+        renderHouseSVG();
+      }, 1500);
+    }
+
+    // Quick bottom button: walks 小芽 smoothly into the room FIRST, then opens the room modal
+    function walkMascotToRoom(roomId) {
+      state.mascotRoom = roomId;
+      state.mascotCelebrate = true;
+      saveState();
+      const r = ROOMS.find(rm => rm.id === roomId);
+      setMascotSpeech(`小芽正在前往「${r.emoji} ${r.name}」...`);
+      renderHouseSVG();
+      setTimeout(() => {
+        state.mascotCelebrate = false;
+        setMascotSpeech(r.mascotLine);
+        renderHouseSVG();
+        openOverlay(roomId);
+      }, 540);
+    }
+
+    // =========================================================================
+    // GENERAL ACTIONS
+    // =========================================================================
     function toggleTimeOfDay() {
       state.timeOfDay = state.timeOfDay === 'day' ? 'night' : 'day';
       saveState();
       setMascotSpeech(
         state.timeOfDay === 'night'
           ? '夜晚點燈模式開啟！探索過的房間都會亮起溫暖燈光喔 🌙'
-          : '早安！陽光灑進五大空間，今天想先跟我逛哪一間呢？ ☀️'
+          : '早安！按住我拖進想逛的房間，放開就能開始探索 ☀️'
       );
       render();
     }
@@ -391,12 +587,7 @@
       setTimeout(() => {
         state.mascotCelebrate = false;
         renderHouseSVG();
-      }, 700);
-    }
-
-    function openNextRoom() {
-      const next = ROOMS.find(r => !state.completed.includes(r.id)) || ROOMS[0];
-      openOverlay(next.id);
+      }, 650);
     }
 
     function completeRoom(roomId) {
@@ -447,18 +638,21 @@
       activeModal = null;
       saveState();
       closeOverlay();
-      setMascotSpeech('小屋重置好囉！點點任何房間，小芽陪你重新認識五大居家好物 🌱');
+      setMascotSpeech('小屋重置好囉！按住小芽拖進任何房間，重新開始探索吧 🌱');
       render();
     }
 
+    // =========================================================================
+    // 2D CUTAWAY 5-ROOM HOUSE SVG RENDERER
+    // =========================================================================
     function renderHouseSVG() {
       const svg = document.getElementById('house-svg');
       const isNight = state.timeOfDay === 'night';
       const done = (id) => state.completed.includes(id);
 
       const currentMascotRoom = ROOMS.find(r => r.id === state.mascotRoom) || ROOMS[0];
-      const mx = currentMascotRoom.mascotPos.x;
-      const my = currentMascotRoom.mascotPos.y;
+      const mx = drag.active ? drag.x : currentMascotRoom.mascotPos.x;
+      const my = drag.active ? drag.y : currentMascotRoom.mascotPos.y;
 
       const skyBg = isNight ? '#1B243B' : '#CBEAFD';
       const groundBg = isNight ? '#26382E' : '#B7DFB0';
@@ -472,17 +666,27 @@
         return done(id) ? dayColor : '#EFEAE2';
       };
 
-      const roomBadge = (x, y, emoji, title, sub, isDone) => `
+      const roomBadge = (x, y, emoji, title, sub, isDone, isHover) => `
         <g transform="translate(${x}, ${y})">
-          <rect x="0" y="0" width="146" height="36" rx="10" fill="${isNight ? 'rgba(17, 24, 39, 0.88)' : 'rgba(255, 253, 249, 0.94)'}" stroke="${isDone ? '#22C55E' : '#F59E0B'}" stroke-width="1.6" />
-          <text x="11" y="16" font-size="12" font-weight="700" fill="${isNight ? '#F8FAFC' : '#292524'}">${emoji} ${title} ${isDone ? '✓' : ''}</text>
-          <text x="11" y="30" font-size="12" fill="${isNight ? '#CBD5E1' : '#78716C'}">${sub}</text>
+          <rect x="0" y="0" width="154" height="38" rx="10" fill="${isHover ? '#0F766E' : (isNight ? 'rgba(17, 24, 39, 0.88)' : 'rgba(255, 253, 249, 0.94)')}" stroke="${isHover ? '#5EEAD4' : (isDone ? '#22C55E' : '#F59E0B')}" stroke-width="${isHover ? '2.5' : '1.6'}" />
+          <text x="11" y="17" font-size="13" font-weight="700" fill="${isHover ? '#FFFFFF' : (isNight ? '#F8FAFC' : '#292524')}">${emoji} ${title} ${isDone ? '✓' : ''}</text>
+          <text x="11" y="32" font-size="12" fill="${isHover ? '#CCFBF1' : (isNight ? '#CBD5E1' : '#78716C')}">${isHover ? '放開進入此空間！' : sub}</text>
         </g>
       `;
 
-      const pulseRect = (x, y, w, h, isDone) => isDone ? '' : `
-        <rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${h - 8}" rx="6" fill="none" stroke="${isNight ? '#FDE047' : '#F59E0B'}" stroke-width="2.5" stroke-dasharray="8 6" class="room-pulse" />
-      `;
+      const roomOverlayFrame = (id, x, y, w, h) => {
+        const isHover = drag.active && drag.hoverRoomId === id;
+        if (isHover) {
+          return `
+            <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="rgba(15, 118, 110, 0.16)" pointer-events="none" />
+            <rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${h - 8}" rx="8" fill="none" stroke="#14B8A6" stroke-width="5" pointer-events="none" />
+          `;
+        }
+        if (!done(id)) {
+          return `<rect x="${x + 4}" y="${y + 4}" width="${w - 8}" height="${h - 8}" rx="6" fill="none" stroke="${isNight ? '#FDE047' : '#F59E0B'}" stroke-width="2.5" stroke-dasharray="8 6" class="room-pulse" pointer-events="none" />`;
+        }
+        return '';
+      };
 
       svg.innerHTML = `
         <defs>
@@ -509,15 +713,15 @@
         `}
 
         <polygon points="36,92 470,16 904,92" fill="${roofColor}" stroke="${roofTrim}" stroke-width="4" stroke-linejoin="round" />
-        <rect x="372" y="46" width="196" height="28" rx="14" fill="${isNight ? '#1E293B' : '#FFFBEB'}" stroke="${roofTrim}" stroke-width="2" />
-        <text x="470" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="${isNight ? '#FDE68A' : '#92400E'}">
-          ${state.completed.length === 5 ? '🌟 聰明生活家小屋' : `🏡 艾多美日常小屋 (${state.completed.length}/5)`}
+        <rect x="352" y="45" width="236" height="30" rx="15" fill="${isNight ? '#1E293B' : '#FFFBEB'}" stroke="${roofTrim}" stroke-width="2" />
+        <text x="470" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="${isNight ? '#FDE68A' : '#92400E'}">
+          ${state.completed.length === 5 ? '🌟 聰明生活家小屋 (5/5)' : `🏡 拖移小芽逛小屋 (${state.completed.length}/5)`}
         </text>
 
         <rect x="52" y="92" width="836" height="422" rx="6" fill="${frameOuter}" />
 
         <!-- 2F LEFT: 🛏️ 臥室 -->
-        <g class="room-zone" onclick="openOverlay('bedroom')" tabindex="0" role="button" aria-label="探索二樓臥室">
+        <g onclick="onRoomDirectTap('bedroom')" style="cursor:pointer;">
           <rect x="62" y="102" width="286" height="196" fill="${roomWall('bedroom', '#FDF4EC', '#3D354B')}" />
           <rect x="62" y="276" width="286" height="22" fill="${isNight ? '#4A3A31' : '#DFC3A5'}" />
           <rect x="92" y="156" width="58" height="52" rx="4" fill="${isNight ? '#1E293B' : '#DFF4FF'}" stroke="#9A7B5C" stroke-width="3" />
@@ -531,12 +735,12 @@
           <rect x="252" y="216" width="11" height="18" rx="3" fill="${done('bedroom') ? '#F472B6' : '#CBD5E1'}" />
           <rect x="268" y="212" width="12" height="22" rx="3" fill="${done('bedroom') ? '#60A5FA' : '#CBD5E1'}" />
           <rect x="308" y="220" width="16" height="14" rx="4" fill="${done('bedroom') ? '#34D399' : '#CBD5E1'}" />
-          ${pulseRect(62, 102, 286, 196, done('bedroom'))}
-          ${roomBadge(72, 110, '🛏️', '2F 臥室', '經典保養/防曬', done('bedroom'))}
+          ${roomOverlayFrame('bedroom', 62, 102, 286, 196)}
+          ${roomBadge(72, 110, '🛏️', '2F 臥室', '經典保養/防曬', done('bedroom'), drag.active && drag.hoverRoomId === 'bedroom')}
         </g>
 
         <!-- 2F MIDDLE: 🛁 浴室 -->
-        <g class="room-zone" onclick="openOverlay('bathroom')" tabindex="0" role="button" aria-label="探索二樓浴室">
+        <g onclick="onRoomDirectTap('bathroom')" style="cursor:pointer;">
           <rect x="356" y="102" width="268" height="196" fill="${roomWall('bathroom', '#EDF7FB', '#2C3D4F')}" />
           <rect x="356" y="276" width="268" height="22" fill="${isNight ? '#3B4C5E' : '#CFE6F0'}" />
           <rect x="376" y="158" width="64" height="56" rx="8" fill="${done('bathroom') ? '#E0F2FE' : '#CBD5E1'}" stroke="#94A3B8" stroke-width="3" />
@@ -551,12 +755,12 @@
           <path d="M 594 230 L 594 152 Q 594 142, 580 142" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
           <rect x="506" y="208" width="13" height="22" rx="3" fill="${done('bathroom') ? '#34D399' : '#CBD5E1'}" />
           <rect x="524" y="212" width="13" height="18" rx="3" fill="${done('bathroom') ? '#FBBF24' : '#CBD5E1'}" />
-          ${pulseRect(356, 102, 268, 196, done('bathroom'))}
-          ${roomBadge(366, 110, '🛁', '2F 浴室', '牙刷/牙膏/洗沐', done('bathroom'))}
+          ${roomOverlayFrame('bathroom', 356, 102, 268, 196)}
+          ${roomBadge(366, 110, '🛁', '2F 浴室', '牙刷/牙膏/洗沐', done('bathroom'), drag.active && drag.hoverRoomId === 'bathroom')}
         </g>
 
         <!-- 2F RIGHT: 🧺 陽台 -->
-        <g class="room-zone" onclick="openOverlay('balcony')" tabindex="0" role="button" aria-label="探索二樓陽台">
+        <g onclick="onRoomDirectTap('balcony')" style="cursor:pointer;">
           <rect x="632" y="102" width="246" height="196" fill="${roomWall('balcony', '#EAF6EE', '#2A3B36')}" />
           <rect x="642" y="112" width="226" height="118" rx="6" fill="${isNight ? '#1E2A44' : '#D4F0FF'}" />
           <line x1="642" y1="224" x2="868" y2="224" stroke="#94A3B8" stroke-width="4" />
@@ -585,14 +789,14 @@
           ` : `
             <path d="M 831 248 Q 823 236, 818 234 Q 826 236, 831 242" fill="#4ADE80" />
           `}
-          ${pulseRect(632, 102, 246, 196, done('balcony'))}
-          ${roomBadge(642, 110, '🧺', '2F 陽台', '濃縮洗衣/清潔', done('balcony'))}
+          ${roomOverlayFrame('balcony', 632, 102, 246, 196)}
+          ${roomBadge(642, 110, '🧺', '2F 陽台', '濃縮洗衣/清潔', done('balcony'), drag.active && drag.hoverRoomId === 'balcony')}
         </g>
 
         <rect x="52" y="298" width="836" height="10" fill="${frameInner}" />
 
         <!-- 1F LEFT: 🛋️ 客廳 -->
-        <g class="room-zone" onclick="openOverlay('living')" tabindex="0" role="button" aria-label="探索一樓客廳">
+        <g onclick="onRoomDirectTap('living')" style="cursor:pointer;">
           <rect x="62" y="308" width="432" height="196" fill="${roomWall('living', '#FBF3E4', '#3A3540')}" />
           <rect x="62" y="476" width="432" height="28" fill="${isNight ? '#4A3B31' : '#DFC29E'}" />
           <ellipse cx="285" cy="488" rx="125" ry="12" fill="${isNight ? '#475569' : '#F3E5D8'}" />
@@ -615,12 +819,12 @@
           <rect x="228" y="328" width="86" height="54" rx="6" fill="#A67C52" />
           <rect x="234" y="334" width="74" height="42" rx="3" fill="${done('living') ? '#FEF3C7' : '#F1F5F9'}" />
           <text x="271" y="361" text-anchor="middle" font-size="18">${done('living') ? '🌟' : '🖼️'}</text>
-          ${pulseRect(62, 308, 432, 196, done('living'))}
-          ${roomBadge(72, 316, '🛋️', '1F 客廳', '衛生紙/益生菌', done('living'))}
+          ${roomOverlayFrame('living', 62, 308, 432, 196)}
+          ${roomBadge(72, 316, '🛋️', '1F 客廳', '衛生紙/益生菌', done('living'), drag.active && drag.hoverRoomId === 'living')}
         </g>
 
         <!-- 1F RIGHT: 🍳 廚房 -->
-        <g class="room-zone" onclick="openOverlay('kitchen')" tabindex="0" role="button" aria-label="探索一樓廚房">
+        <g onclick="onRoomDirectTap('kitchen')" style="cursor:pointer;">
           <rect x="502" y="308" width="376" height="196" fill="${roomWall('kitchen', '#F7F3EA', '#36363F')}" />
           <rect x="502" y="476" width="376" height="28" fill="${isNight ? '#3E3A36' : '#E5D5C3'}" />
           <rect x="652" y="322" width="198" height="44" rx="5" fill="#D4A373" stroke="#8C6239" stroke-width="2" />
@@ -639,49 +843,71 @@
             <ellipse cx="556" cy="434" rx="14" ry="5" fill="#FDE68A" stroke="#D97706" stroke-width="1.2" />
             <ellipse cx="596" cy="434" rx="14" ry="5" fill="#BBF7D0" stroke="#16A34A" stroke-width="1.2" />
           ` : ''}
-          ${pulseRect(502, 308, 376, 196, done('kitchen'))}
-          ${roomBadge(512, 316, '🍳', '1F 廚房', '洗潔液/廚房紙巾', done('kitchen'))}
+          ${roomOverlayFrame('kitchen', 502, 308, 376, 196)}
+          ${roomBadge(512, 316, '🍳', '1F 廚房', '洗潔液/廚房紙巾', done('kitchen'), drag.active && drag.hoverRoomId === 'kitchen')}
         </g>
 
-        <!-- INTERACTIVE CARTOON MASCOT: 小芽 -->
-        <g class="mascot-mover" style="transform: translate(${mx}px, ${my}px);">
-          <g class="${state.mascotCelebrate ? 'mascot-jump' : 'mascot-idle'}" onclick="event.stopPropagation(); petMascot();" tabindex="0" role="button" aria-label="跟卡通主角小芽互動">
-            <ellipse cx="26" cy="54" rx="20" ry="5" fill="rgba(0,0,0,0.16)" />
-            <path d="M 26 9 Q 26 -3, 17 -7 Q 16 4, 26 8" fill="#22C55E" />
-            <path d="M 26 9 Q 30 -5, 39 -5 Q 37 6, 26 8" fill="#4ADE80" />
-            <ellipse cx="26" cy="32" rx="24" ry="22" fill="#FFFBEB" stroke="#D97706" stroke-width="2.2" />
-            <path d="M 3 32 Q -3 27, 1 22" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" />
-            <path d="M 49 32 Q 55 27, 51 22" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" />
-            <ellipse cx="14" cy="35" rx="4" ry="2.4" fill="#FDA4AF" opacity="0.85" />
-            <ellipse cx="38" cy="35" rx="4" ry="2.4" fill="#FDA4AF" opacity="0.85" />
-            ${state.mascotCelebrate ? `
-              <path d="M 15 29 Q 18 24, 21 29" fill="none" stroke="#451A03" stroke-width="2.3" stroke-linecap="round" />
-              <path d="M 31 29 Q 34 24, 37 29" fill="none" stroke="#451A03" stroke-width="2.3" stroke-linecap="round" />
-              <path d="M 21 36 Q 26 42, 31 36" fill="none" stroke="#451A03" stroke-width="2.3" stroke-linecap="round" />
-              <text x="46" y="8" font-size="16">✨</text>
+        <!-- ============================================================= -->
+        <!-- DRAGGABLE CARTOON MASCOT: 小芽 (Touch & Mouse Drag-to-Room!)  -->
+        <!-- ============================================================= -->
+        <g id="mascot-mover" class="${drag.active ? '' : 'mascot-smooth'}" style="transform: translate(${mx}px, ${my}px);">
+          <g id="mascot-body-group" class="mascot-handle ${drag.active ? 'mascot-lifted' : (state.mascotCelebrate ? 'mascot-jump' : 'mascot-idle')}" onpointerdown="onMascotPointerDown(event)">
+            <!-- Large invisible touch hit-target for effortless mobile grabbing -->
+            <circle cx="28" cy="34" r="48" fill="transparent" />
+            <!-- Pulsing grab halo (stronger when hinting!) -->
+            ${!drag.active ? `<circle cx="28" cy="34" r="${drag.hintPulse ? 42 : 34}" fill="none" stroke="${drag.hintPulse ? '#0F766E' : '#F59E0B'}" stroke-width="${drag.hintPulse ? 4 : 2.5}" stroke-dasharray="6 5" class="mascot-ring" />` : ''}
+            <!-- Ground shadow -->
+            <ellipse cx="28" cy="${drag.active ? 64 : 58}" rx="${drag.active ? 16 : 22}" ry="5.5" fill="rgba(0,0,0,${drag.active ? 0.12 : 0.2})" />
+            <!-- Sprout on head -->
+            <path d="M 28 10 Q 28 -3, 18 -8 Q 17 5, 28 9" fill="#22C55E" />
+            <path d="M 28 10 Q 33 -6, 43 -6 Q 40 7, 28 9" fill="#4ADE80" />
+            <!-- Cute plump body -->
+            <ellipse cx="28" cy="34" rx="26" ry="24" fill="#FFFBEB" stroke="#D97706" stroke-width="2.4" />
+            <!-- Expressive little arms (raised up excitedly when picked up!) -->
+            ${drag.active ? `
+              <path d="M 4 28 Q -6 16, 2 10" fill="none" stroke="#D97706" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M 52 28 Q 62 16, 54 10" fill="none" stroke="#D97706" stroke-width="3.4" stroke-linecap="round" />
             ` : `
-              <circle cx="18" cy="29" r="2.7" fill="#451A03" />
-              <circle cx="34" cy="29" r="2.7" fill="#451A03" />
-              <circle cx="19" cy="28" r="0.9" fill="#FFFFFF" />
-              <circle cx="35" cy="28" r="0.9" fill="#FFFFFF" />
-              <path d="M 21 36 Q 26 40, 31 36" fill="none" stroke="#451A03" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M 3 34 Q -4 29, 1 24" fill="none" stroke="#D97706" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M 53 34 Q 60 29, 55 24" fill="none" stroke="#D97706" stroke-width="3.2" stroke-linecap="round" />
             `}
-            <rect x="6" y="56" width="40" height="17" rx="8" fill="${isNight ? 'rgba(17,24,39,0.88)' : 'rgba(255,255,255,0.92)'}" stroke="#D97706" stroke-width="1" />
-            <text x="26" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="${isNight ? '#FDE68A' : '#92400E'}">小芽</text>
+            <!-- Rosy cheeks -->
+            <ellipse cx="15" cy="37" rx="4.4" ry="2.6" fill="#FDA4AF" opacity="0.88" />
+            <ellipse cx="41" cy="37" rx="4.4" ry="2.6" fill="#FDA4AF" opacity="0.88" />
+            <!-- Face -->
+            ${drag.active || state.mascotCelebrate ? `
+              <path d="M 16 30 Q 19.5 25, 23 30" fill="none" stroke="#451A03" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 33 30 Q 36.5 25, 40 30" fill="none" stroke="#451A03" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 22 38 Q 28 45, 34 38" fill="none" stroke="#451A03" stroke-width="2.5" stroke-linecap="round" />
+              <text x="50" y="8" font-size="18">✨</text>
+            ` : `
+              <circle cx="19" cy="30" r="3" fill="#451A03" />
+              <circle cx="37" cy="30" r="3" fill="#451A03" />
+              <circle cx="20" cy="29" r="1" fill="#FFFFFF" />
+              <circle cx="38" cy="29" r="1" fill="#FFFFFF" />
+              <path d="M 23 38 Q 28 42, 33 38" fill="none" stroke="#451A03" stroke-width="2.3" stroke-linecap="round" />
+            `}
+            <!-- Pill Label -->
+            <rect x="-8" y="60" width="72" height="20" rx="10" fill="${drag.active ? '#0F766E' : (isNight ? 'rgba(17,24,39,0.92)' : 'rgba(255,255,255,0.95)')}" stroke="${drag.active ? '#5EEAD4' : '#D97706'}" stroke-width="1.4" />
+            <text x="28" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="${drag.active ? '#FFFFFF' : (isNight ? '#FDE68A' : '#92400E')}">
+              ${drag.active ? '拖進房間！' : '按住拖我'}
+            </text>
           </g>
         </g>
       `;
     }
 
+    // Bind global pointermove / pointerup on SVG once
+    const houseSvgEl = document.getElementById('house-svg');
+    houseSvgEl.addEventListener('pointermove', onSvgPointerMove);
+    houseSvgEl.addEventListener('pointerup', onSvgPointerUp);
+    houseSvgEl.addEventListener('pointercancel', onSvgPointerUp);
+
+    // =========================================================================
+    // MODAL & MINI-GAMES
+    // =========================================================================
     function openOverlay(type) {
       activeModal = type;
-      const room = ROOMS.find(r => r.id === type);
-      if (room) {
-        state.mascotRoom = room.id;
-        saveState();
-        setMascotSpeech(room.mascotLine);
-        renderHouseSVG();
-      }
       document.getElementById('modal-backdrop').classList.remove('hidden');
       renderModalContent();
     }
@@ -769,11 +995,11 @@
                       <span class="text-xs font-bold">${r.emoji} ${r.name}｜${ok ? r.cardTitle : '尚未探索'}</span>
                       ${ok
                         ? '<span class="text-xs font-semibold text-[var(--success)]">✓ 已收藏</span>'
-                        : `<button type="button" onclick="openOverlay('${r.id}')" class="text-xs font-semibold text-[var(--primary)]">去逛逛 →</button>`
+                        : `<button type="button" onclick="closeOverlay(); walkMascotToRoom('${r.id}')" class="text-xs font-semibold text-[var(--primary)]">讓小芽過去 →</button>`
                       }
                     </div>
                     <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">
-                      ${ok ? r.cardSummary : `點擊小屋裡的「${r.name}」跟著小芽認識對應的艾多美日常用品。`}
+                      ${ok ? r.cardSummary : `把小芽拖進「${r.name}」即可解鎖這張生活智慧卡。`}
                     </p>
                   </div>
                 `;
@@ -797,7 +1023,7 @@
             ${state.wishlist.length === 0 ? `
               <div class="p-6 text-center rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
                 <div class="text-2xl">📝</div>
-                <p class="text-xs text-[var(--muted-foreground)]">目前還是空的！逛每個房間時，遇到感興趣的商品都可以一鍵記下來。</p>
+                <p class="text-xs text-[var(--muted-foreground)]">目前還是空的！把小芽拖進各房間逛逛，遇到感興趣的商品都可以一鍵記下來。</p>
               </div>
             ` : `
               <div class="space-y-2.5">
@@ -1011,7 +1237,7 @@
                 <p class="text-xs text-[var(--muted-foreground)] mt-0.5">已解鎖「${room.cardTitle}」</p>
               </div>
               <button type="button" onclick="closeOverlay()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">
-                回小屋看變化 →
+                回小屋繼續拖移小芽 →
               </button>
             </div>
           ` : ''}
@@ -1029,17 +1255,12 @@
       document.getElementById('time-icon').textContent = isNight ? '🌙' : '☀️';
       document.getElementById('time-label').textContent = isNight ? '夜晚點燈' : '白天日光';
 
-      const nextRoom = ROOMS.find(r => !state.completed.includes(r.id));
-      document.getElementById('next-room-btn').textContent = nextRoom
-        ? `跟小芽逛${nextRoom.name} →`
-        : '🌟 五大空間皆已點亮';
-
       document.getElementById('room-quick-cards').innerHTML = ROOMS.map(r => {
         const ok = state.completed.includes(r.id);
         return `
           <button
             type="button"
-            onclick="openOverlay('${r.id}')"
+            onclick="walkMascotToRoom('${r.id}')"
             class="text-left p-2.5 rounded-xl border transition ${
               ok
                 ? 'soft-success-bg soft-success-border'
