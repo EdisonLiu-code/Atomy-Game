@@ -172,15 +172,18 @@
       >
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shrink-0 shadow-sm text-2xl" aria-hidden="true">
-            📝
+            🎁
           </div>
           <div class="min-w-0">
-            <div class="text-lg sm:text-xl font-extrabold leading-tight">免費加入會員（3 分鐘自己辦）</div>
-            <div class="text-sm font-bold text-white/95 mt-0.5">免入會費・沒低消・消費就集點</div>
+            <div class="text-lg sm:text-xl font-extrabold leading-tight">免費註冊送 $200 折價券</div>
+            <div class="text-sm font-bold text-white/95 mt-0.5 flex flex-wrap items-center gap-1.5">
+              <span>免入會費・沒低消</span>
+              <span class="month-countdown-badge inline-block px-2 py-0.5 rounded-full bg-[#FACC15] text-[#78350F] text-xs font-black">本月活動倒數中</span>
+            </div>
           </div>
         </div>
         <span class="px-3 py-1.5 rounded-xl bg-white text-[#0369A1] text-sm sm:text-base font-extrabold shrink-0 shadow-sm">
-          去註冊 →
+          領券註冊 →
         </span>
       </a>
 
@@ -291,15 +294,16 @@
           href="https://atomy.page/ulMOK3m8"
           target="_blank"
           rel="noopener noreferrer"
-          class="block w-full text-center py-3.5 px-4 rounded-2xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-base sm:text-lg font-extrabold shadow-sm no-underline transition"
+          class="block w-full text-center py-3 px-4 rounded-2xl bg-[#0284C7] hover:bg-[#0369A1] text-white text-base sm:text-lg font-extrabold shadow-sm no-underline transition"
         >
-          📝 免費註冊會員（3 分鐘）
+          <div>🎁 免費註冊送 $200 折價券</div>
+          <div class="month-countdown-text text-xs font-bold text-[#FEF08A] mt-0.5">月底截止</div>
         </a>
         <a
           href="https://line.me/ti/p/y4bjmCHyb6"
           target="_blank"
           rel="noopener noreferrer"
-          class="block w-full text-center py-3.5 px-4 rounded-2xl bg-[#06C755] hover:bg-[#05B34C] text-white text-base sm:text-lg font-extrabold shadow-sm no-underline transition"
+          class="flex items-center justify-center w-full text-center py-3.5 px-4 rounded-2xl bg-[#06C755] hover:bg-[#05B34C] text-white text-base sm:text-lg font-extrabold shadow-sm no-underline transition"
         >
           💬 不會辦？加 LINE 找愛迪生
         </a>
@@ -992,7 +996,7 @@
                 rel="noopener noreferrer"
                 class="block w-full text-center py-3.5 px-4 rounded-2xl bg-[#0284C7] text-white text-base font-extrabold shadow-sm no-underline"
               >
-                📝 免費註冊會員去逛逛
+                🎁 免費註冊送 $200 折價券
               </a>
               <a
                 href="https://line.me/ti/p/y4bjmCHyb6"
@@ -1378,8 +1382,34 @@
       window.open(lineShareUrl, '_blank', 'noopener,noreferrer');
     }
 
+    function renderMonthCountdown() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth(); // 0-indexed
+      const lastDayDate = new Date(year, month + 1, 0);
+      const lastDayNum = lastDayDate.getDate();
+      const remainingDays = Math.max(0, lastDayNum - now.getDate());
+      const deadlineStr = `${month + 1}/${lastDayNum}`;
+
+      const badgeText = remainingDays === 0
+        ? `⏰ ${deadlineStr} 最後一天！`
+        : `⏰ ${deadlineStr} 截止・倒數 ${remainingDays} 天`;
+
+      const shortText = remainingDays === 0
+        ? `${deadlineStr} 本月最後一天截止`
+        : `本月限時活動｜${deadlineStr} 截止（剩 ${remainingDays} 天）`;
+
+      document.querySelectorAll('.month-countdown-badge').forEach(el => {
+        el.textContent = badgeText;
+      });
+      document.querySelectorAll('.month-countdown-text').forEach(el => {
+        el.textContent = shortText;
+      });
+    }
+
     function render() {
       applyTextSize();
+      renderMonthCountdown();
       const doneCount = state.completed.length;
       document.getElementById('badge-journal').textContent = `${doneCount}/${ROOMS.length}`;
       document.getElementById('badge-wishlist').textContent = state.wishlist.length;
