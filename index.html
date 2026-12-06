@@ -253,13 +253,21 @@
       </div>
 
       <!-- Easy One-Tap Fallback Buttons (if finger dragging feels tiring, tapping moves 愛迪生 there too!) -->
-      <div class="pt-3 border-t-2 border-[#E6DDD1] space-y-2">
+      <div class="pt-3 border-t-2 border-[#E6DDD1] space-y-2.5">
         <div class="text-sm sm:text-base font-bold text-[#473C33]">也可以直接點下方大按鈕，讓愛迪生走進房間：</div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="room-big-buttons"></div>
+        <button
+          type="button"
+          onclick="shareToLine(false)"
+          class="w-full mt-1 py-3 px-4 rounded-2xl border-2 border-[#0F766E] bg-[#F0FDFA] hover:bg-[#CCFBF1] text-[#0F766E] text-base font-extrabold flex items-center justify-center gap-2 active:scale-[0.98] transition"
+        >
+          <span>📤</span>
+          <span>傳給家人一起看「家裡缺什麼」（一鍵傳 LINE）</span>
+        </button>
       </div>
     </main>
 
-    <!-- Simple, Standardized Cashback Comparison Table: 全聯 vs. 艾多美 -->
+    <!-- Interactive Switchable Cashback Comparison Table: 全聯 / 家樂福 / 7-Eleven vs. 艾多美 -->
     <section id="cashback-compare" class="bg-white border-2 border-[#C9B9A3] rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5">
       <div class="space-y-1">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#F59E0B] text-sm font-extrabold text-[#92400E]">
@@ -267,85 +275,16 @@
           <span>10 秒看懂為什麼能領現金回饋</span>
         </div>
         <h2 class="text-xl sm:text-2xl font-extrabold text-[#1A1410] leading-snug">買一樣的日用品，點數回饋比一比</h2>
-        <p class="text-sm sm:text-base text-[#473C33]">用大家都熟悉的集點方式算給你看，不用背複雜規則！</p>
+        <p class="text-sm sm:text-base text-[#473C33]">點下面按鈕切換你平常最常去的通路，馬上比給你看！</p>
       </div>
 
-      <div class="overflow-hidden rounded-2xl border-2 border-[#C9B9A3]">
-        <table class="w-full border-collapse text-left">
-          <thead>
-            <tr>
-              <th class="w-[26%] p-3 bg-[#FAF6F0] border-b-2 border-[#C9B9A3] text-sm sm:text-base font-extrabold text-[#473C33]">
-                比較項目
-              </th>
-              <th class="w-[33%] p-3 bg-[#FAF6F0] border-b-2 border-l border-[#C9B9A3] text-sm sm:text-base font-extrabold text-[#473C33] text-center">
-                全聯福利點
-              </th>
-              <th class="w-[41%] p-3 bg-[#0F766E] border-b-2 border-l-2 border-[#0B5953] text-white text-center">
-                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#78350F] text-xs sm:text-sm font-black shadow-sm mb-1">
-                  <span>🏆</span>
-                  <span>艾多美勝出</span>
-                </div>
-                <div class="text-base sm:text-lg font-extrabold">艾多美會員</div>
-              </th>
-            </tr>
-          </thead>
-          <tbody class="text-sm sm:text-base">
-            <!-- Row 1: Standardized Point Value -->
-            <tr class="border-b border-[#E6DDD1]">
-              <td class="p-3 font-extrabold text-[#1A1410] bg-[#FFFDF7]">點數怎麼算</td>
-              <td class="p-3 border-l border-[#E6DDD1] text-[#473C33] text-center">
-                滿 100 元得 3 點<br />
-                <span class="text-xs sm:text-sm font-bold">（10 點＝折 1 元）</span>
-              </td>
-              <td class="p-3 border-l-2 border-[#0F766E] bg-[#F0FDFA] text-[#064E3B] font-extrabold text-center">
-                ✅ 滿 100 元約得 1,000～1,500 點<br />
-                <span class="text-xs sm:text-sm text-[#0F766E]">（每 1 萬點約值 20～55 元）</span>
-              </td>
-            </tr>
+      <!-- 3-Retailer One-Tap Switcher -->
+      <div class="grid grid-cols-3 gap-2" id="retailer-tabs"></div>
 
-            <!-- Row 2: How you get cashback -->
-            <tr class="border-b border-[#E6DDD1]">
-              <td class="p-3 font-extrabold text-[#1A1410] bg-[#FFFDF7]">回饋怎麼領</td>
-              <td class="p-3 border-l border-[#E6DDD1] text-[#473C33] text-center">
-                只能店內折抵<br />
-                <span class="text-xs sm:text-sm">（不能領現金）</span>
-              </td>
-              <td class="p-3 border-l-2 border-[#0F766E] bg-[#F0FDFA] text-[#064E3B] font-extrabold text-center">
-                🏆 直接匯現金進帳戶<br />
-                <span class="text-xs sm:text-sm text-[#0F766E]">（真的能領現金花！）</span>
-              </td>
-            </tr>
+      <!-- Dynamic 2-Column Large-Text Comparison Table -->
+      <div class="overflow-hidden rounded-2xl border-2 border-[#C9B9A3]" id="compare-table-wrap"></div>
 
-            <!-- Row 3: Who can earn together -->
-            <tr class="border-b border-[#E6DDD1]">
-              <td class="p-3 font-extrabold text-[#1A1410] bg-[#FFFDF7]">誰能一起集</td>
-              <td class="p-3 border-l border-[#E6DDD1] text-[#473C33] text-center">
-                只能自己花錢集
-              </td>
-              <td class="p-3 border-l-2 border-[#0F766E] bg-[#F0FDFA] text-[#064E3B] font-extrabold text-center">
-                🏆 全家親友共同累積<br />
-                <span class="text-xs sm:text-sm text-[#0F766E]">（一起買更快領到！）</span>
-              </td>
-            </tr>
-
-            <!-- Row 4: Expiry & Pressure -->
-            <tr>
-              <td class="p-3 font-extrabold text-[#1A1410] bg-[#FFFDF7]">點數期限</td>
-              <td class="p-3 border-l border-[#E6DDD1] text-[#473C33] text-center">
-                活動積分有檔期限制
-              </td>
-              <td class="p-3 border-l-2 border-[#0F766E] bg-[#F0FDFA] text-[#064E3B] font-extrabold text-center">
-                🏆 個人點數永不歸零<br />
-                <span class="text-xs sm:text-sm text-[#0F766E]">（慢慢買、沒低消）</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="text-xs sm:text-sm text-[#473C33] leading-relaxed">
-        * 貼心說明：全聯以一般基本消費滿百贈 3 點（10 點折 1 元，約 0.3%）為例；艾多美點數回饋以達標後匯入帳戶之平均估算為參考，實際依官方當期公告為準。
-      </p>
+      <p id="compare-footnote" class="text-xs sm:text-sm text-[#473C33] leading-relaxed"></p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <a
@@ -1036,6 +975,16 @@
                 `).join('')}
               </div>
             `}
+            ${state.wishlist.length > 0 ? `
+              <button
+                type="button"
+                onclick="shareToLine(true)"
+                class="w-full py-3.5 px-4 rounded-2xl border-2 border-[#0F766E] bg-[#F0FDFA] text-[#0F766E] text-base font-extrabold flex items-center justify-center gap-2"
+              >
+                <span>📤</span>
+                <span>把這份補貨清單傳給家人（一鍵傳 LINE）</span>
+              </button>
+            ` : ''}
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <a
                 href="https://atomy.page/ulMOK3m8"
@@ -1245,6 +1194,169 @@
       `;
     }
 
+    // =========================================================================
+    // INTERACTIVE 3-RETAILER COMPARISON (全聯 / 家樂福 / 7-Eleven vs. 艾多美)
+    // =========================================================================
+    const RETAILERS = [
+      {
+        id: 'pxmart',
+        emoji: '🛒',
+        tabLabel: '全聯',
+        colTitle: '全聯福利點',
+        pointCalc: '滿 100 元得 3 點',
+        pointSub: '（10 點＝折 1 元，約 0.3%）',
+        howCashback: '只能店內折抵',
+        howCashbackSub: '（不能領現金）',
+        whoEarns: '只能自己花錢集',
+        expiry: '活動積分有檔期限制',
+        footnote: '* 貼心說明：全聯以一般基本消費滿百贈 3 點（10 點折 1 元，約 0.3%）為例；艾多美點數回饋以達標後匯入帳戶之平均估算為參考，實際依官方當期公告為準。'
+      },
+      {
+        id: 'carrefour',
+        emoji: '🛍️',
+        tabLabel: '家樂福',
+        colTitle: '家樂福好康點',
+        pointCalc: '每 1 元得 1 點',
+        pointSub: '（300 點＝折 1 元，約 0.33%）',
+        howCashback: '只能賣場折抵',
+        howCashbackSub: '（不能領現金）',
+        whoEarns: '只能自己花錢集',
+        expiry: '點數有年度到期日',
+        footnote: '* 貼心說明：家樂福以一般會員每消費 1 元贈 1 點好康點（300 點折 1 元，約 0.33%）為例；艾多美點數回饋以達標後匯入帳戶之平均估算為參考，實際依官方當期公告為準。'
+      },
+      {
+        id: 'seven',
+        emoji: '🏪',
+        tabLabel: '7-Eleven',
+        colTitle: '7-11 OPENPOINT',
+        pointCalc: '一般消費約 0.33%',
+        pointSub: '（滿 300 元約得 1 點＝折 1 元）',
+        howCashback: '只能合作通路折抵',
+        howCashbackSub: '（不能領現金）',
+        whoEarns: '只能自己花錢集',
+        expiry: '點數次年底到期歸零',
+        footnote: '* 貼心說明：7-Eleven 以一般消費 OPENPOINT 基本累點約 0.33%（1 點折 1 元）為例；艾多美點數回饋以達標後匯入帳戶之平均估算為參考，實際依官方當期公告為準。'
+      }
+    ];
+
+    let activeRetailerId = 'pxmart';
+
+    function selectRetailer(id) {
+      activeRetailerId = id;
+      renderCompareTable();
+    }
+
+    function renderCompareTable() {
+      const tabsEl = document.getElementById('retailer-tabs');
+      const wrapEl = document.getElementById('compare-table-wrap');
+      const noteEl = document.getElementById('compare-footnote');
+      if (!tabsEl || !wrapEl) return;
+
+      tabsEl.innerHTML = RETAILERS.map(rt => {
+        const active = rt.id === activeRetailerId;
+        return `
+          <button
+            type="button"
+            onclick="selectRetailer('${rt.id}')"
+            class="py-2.5 px-2 rounded-xl text-sm sm:text-base font-extrabold border-2 transition active:scale-95 ${
+              active
+                ? 'bg-[#0F766E] border-[#0F766E] text-white shadow-sm'
+                : 'bg-[#FFFDF7] border-[#C9B9A3] text-[#1A1410] hover:border-[#0F766E]'
+            }"
+          >
+            ${rt.emoji} ${rt.tabLabel}
+          </button>
+        `;
+      }).join('');
+
+      const cur = RETAILERS.find(rt => rt.id === activeRetailerId) || RETAILERS[0];
+
+      wrapEl.innerHTML = `
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr>
+              <th class="w-[26%] p-3 bg-[#FAF6F0] border-b-2 border-[#C9B9A3] text-sm sm:text-base font-extrabold text-[#473C33]">
+                比較項目
+              </th>
+              <th class="w-[33%] p-3 bg-[#FAF6F0] border-b-2 border-l border-[#C9B9A3] text-sm sm:text-base font-extrabold text-[#473C33] text-center">
+                ${cur.emoji} ${cur.colTitle}
+              </th>
+              <th class="w-[41%] p-3 bg-[#0F766E] border-b-2 border-l-2 border-[#0B5953] text-white text-center">
+                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#78350F] text-xs sm:text-sm font-black shadow-sm mb-1">
+                  <span>🏆</span>
+                  <span>艾多美勝出</span>
+                </div>
+                <div class="text-base sm:text-lg font-extrabold">艾多美會員</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="text-sm sm:text-base">
+            <tr class="border-b border-[#E6DDD1]">
+              <td class="p-3 font-extrabold text-[#1A1410] bg-[#FFFDF7]">點數怎麼算</td>
+              <td class="p-3 border-l border-[#E6DDD1] text-[#473C33] text-center">
+                ${cur.pointCalc}<br />
+                <span class="text-xs sm:text-sm font-bold">${cur.pointSub}</span>
+              </td>
+              <td class="p-3 border-l-2 border-[#0F766E] bg-[#F0FDFA] text-[#064E3B] font-extrabold text-center">
+                ✅ 滿 100 元約得 1,000～1,500 點<br />
+                <span class="text-xs sm:text-sm text-[#0F766E]">（每 1 萬點約值 20～55 元）</span>
+              </td>
+            </tr>
+
+            <tr class="border-b border-[#E6DDD1]">
+              <td class="p-3 font-extrabold text-[#1A1410] bg-[#FFFDF7]">回饋怎麼領</td>
+              <td class="p-3 border-l border-[#E6DDD1] text-[#473C33] text-center">
+                ${cur.howCashback}<br />
+                <span class="text-xs sm:text-sm">${cur.howCashbackSub}</span>
+              </td>
+              <td class="p-3 border-l-2 border-[#0F766E] bg-[#F0FDFA] text-[#064E3B] font-extrabold text-center">
+                🏆 直接匯現金進帳戶<br />
+                <span class="text-xs sm:text-sm text-[#0F766E]">（真的能領現金花！）</span>
+              </td>
+            </tr>
+
+            <tr class="border-b border-[#E6DDD1]">
+              <td class="p-3 font-extrabold text-[#1A1410] bg-[#FFFDF7]">誰能一起集</td>
+              <td class="p-3 border-l border-[#E6DDD1] text-[#473C33] text-center">
+                ${cur.whoEarns}
+              </td>
+              <td class="p-3 border-l-2 border-[#0F766E] bg-[#F0FDFA] text-[#064E3B] font-extrabold text-center">
+                🏆 全家親友共同累積<br />
+                <span class="text-xs sm:text-sm text-[#0F766E]">（一起買更快領到！）</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="p-3 font-extrabold text-[#1A1410] bg-[#FFFDF7]">點數期限</td>
+              <td class="p-3 border-l border-[#E6DDD1] text-[#473C33] text-center">
+                ${cur.expiry}
+              </td>
+              <td class="p-3 border-l-2 border-[#0F766E] bg-[#F0FDFA] text-[#064E3B] font-extrabold text-center">
+                🏆 個人點數永不歸零<br />
+                <span class="text-xs sm:text-sm text-[#0F766E]">（慢慢買、沒低消）</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      noteEl.textContent = cur.footnote;
+    }
+
+    // One-Tap LINE Share Helper (shares game or saved family wishlist!)
+    function shareToLine(includeWishlist) {
+      const shareUrl = 'https://edisonliu-code.github.io/Atomy-Game/';
+      let text = '';
+      if (includeWishlist && state.wishlist.length > 0) {
+        const names = state.wishlist.map(w => `・${w.title}`).join('\n');
+        text = `🏠 我在「生活好物小地圖」記了幾個家裡可能用到的日用品，大家看看有沒有缺：\n${names}\n\n點這裡也可以自己逛逛（大字版很好看）：\n${shareUrl}`;
+      } else {
+        text = `🏠 這個「家裡缺什麼？生活好物小地圖」字很大又好玩！點進來逛逛看我們家這週缺什麼日用品：\n${shareUrl}`;
+      }
+      const lineShareUrl = `https://line.me/R/msg/text/?${encodeURIComponent(text)}`;
+      window.open(lineShareUrl, '_blank', 'noopener,noreferrer');
+    }
+
     function render() {
       applyTextSize();
       const doneCount = state.completed.length;
@@ -1274,6 +1386,7 @@
       }).join('');
 
       renderHouseSVG();
+      renderCompareTable();
     }
 
     render();
