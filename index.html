@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
   <title>家裡缺什麼？生活好物小地圖｜消費領現金回饋</title>
-  <meta name="description" content="家裡缺什麼？生活好物小地圖｜消費領現金回饋。按住可愛「愛迪生」拖進客廳、廚房、浴室、臥室、陽台，輕鬆認識每天會用到的艾多美生活好物。" />
+  <meta name="description" content="家裡缺什麼？生活好物小地圖｜消費領現金回饋。按住可愛「愛迪生」拖進客廳、廚房、浴室、臥室、陽台，輕鬆認識每天會用到的 Atomy 生活好物。" />
   <meta property="og:title" content="家裡缺什麼？生活好物小地圖" />
   <meta property="og:description" content="消費領現金回饋｜跟著愛迪生逛逛家裡 5 個空間，輕鬆認識日常好物！" />
   <meta property="og:type" content="website" />
@@ -431,7 +431,7 @@
     const MASCOT_QUOTES = [
       '👆 按住我不要放開，把我拖到你想看的房間，放開就會打開喔！',
       '覺得拖移太累的話，直接點下面的大按鈕，我也會自己走過去喔！',
-      '看到喜歡的艾多美商品，可以先按「🌿 記進補貨本」，以後有需要再買！',
+      '看到喜歡的 Atomy 商品，可以先按「🌿 記進補貨本」，以後有需要再買！',
       '右上角的「🔍 特大字」按一下，全部文字會變得更大更清楚喔！'
     ];
 
@@ -1069,8 +1069,8 @@
       let quizHtml = '';
       if (room.id === 'living') {
         const items = [
-          { key: 'tissue', label: '🧻 艾多美環保衛生紙（家裡快用完了）' },
-          { key: 'probiotics', label: '🦠 艾多美益生菌（家人平常有在吃）' },
+          { key: 'tissue', label: '🧻 Atomy 環保衛生紙（家裡快用完了）' },
+          { key: 'probiotics', label: '🦠 Atomy 益生菌（家人平常有在吃）' },
           { key: 'impulse', label: '🎁 為了湊免運隨手多放的 3 盒陌生禮盒' }
         ];
         quizHtml = `
@@ -1094,9 +1094,9 @@
         `;
       } else if (room.id === 'kitchen') {
         const tips = [
-          { id: 'dish', title: '🫧 艾多美碗盤蔬果洗潔液怎麼用？', desc: '濃縮溫和配方，每次只需擠一點點稀釋就很乾淨，不咬手又省用量。' },
-          { id: 'towel', title: '🧻 艾多美抽取式廚房紙巾好用在哪？', desc: '台灣製造、單手好抽，料理時擦水漬或吸油都很順手。' },
-          { id: 'hand', title: '🧼 艾多美洗手乳適合放廚房嗎？', desc: '處理生鮮食材前後隨時按壓洗淨，溫和不乾澀，全家都適用。' }
+          { id: 'dish', title: '🫧 Atomy 碗盤蔬果洗潔液怎麼用？', desc: '濃縮溫和配方，每次只需擠一點點稀釋就很乾淨，不咬手又省用量。' },
+          { id: 'towel', title: '🧻 Atomy 抽取式廚房紙巾好用在哪？', desc: '台灣製造、單手好抽，料理時擦水漬或吸油都很順手。' },
+          { id: 'hand', title: '🧼 Atomy 洗手乳適合放廚房嗎？', desc: '處理生鮮食材前後隨時按壓洗淨，溫和不乾澀，全家都適用。' }
         ];
         quizHtml = `
           <div class="space-y-3 pt-3 border-t-2 border-[#E6DDD1]">
@@ -1120,10 +1120,10 @@
           <div class="space-y-3 pt-3 border-t-2 border-[#E6DDD1]">
             <h3 class="text-lg font-extrabold text-[#0F766E]">🎯 浴室小互動：平常刷牙你喜歡哪一種刷頭？</h3>
             <button type="button" onclick="pickBathroom('small', true)" class="w-full text-left p-4 rounded-2xl border-2 text-base font-bold ${state.bathroomBrush === 'small' ? 'bg-[#F0FDF4] border-[#15803D]' : 'bg-white border-[#0F766E]'}">
-              🌸 喜歡小巧細緻 → 適合「艾多美牙刷(小型刷頭)」
+              🌸 喜歡小巧細緻 → 適合「Atomy 牙刷(小型刷頭)」
             </button>
             <button type="button" onclick="pickBathroom('large', true)" class="w-full text-left p-4 rounded-2xl border-2 text-base font-bold ${state.bathroomBrush === 'large' ? 'bg-[#F0FDF4] border-[#15803D]' : 'bg-white border-[#0F766E]'}">
-              ✨ 喜歡標準好刷 → 適合「艾多美牙刷(大型刷頭)」
+              ✨ 喜歡標準好刷 → 適合「Atomy 牙刷(大型刷頭)」
             </button>
             <button type="button" onclick="pickBathroom('none', false)" class="w-full text-left p-4 rounded-2xl border-2 text-base font-bold ${state.bathroomBrush === 'none' ? 'bg-[#F0FDF4] border-[#15803D]' : 'bg-white border-[#C9B9A3]'}">
               🌿 家裡牙刷還夠用，先看完認識就好！
@@ -1132,8 +1132,8 @@
         `;
       } else if (room.id === 'bedroom') {
         const tips = [
-          { id: 'base', title: '✨ 艾多美清潔護膚四件組怎麼用？', desc: '在家就能輕鬆做臉！卸妝與洗面乳每天用，去角質凝膠與剝離式面膜一週用 1～2 次即可。' },
-          { id: 'lotion', title: '💧 艾多美經典保養五件組一定要一次買整套嗎？', desc: '不用喔！整套划算，但若家裡還有剩，也可以只單買自己最缺的化妝水或乳液。' },
+          { id: 'base', title: '✨ Atomy 清潔護膚四件組怎麼用？', desc: '在家就能輕鬆做臉！卸妝與洗面乳每天用，去角質凝膠與剝離式面膜一週用 1～2 次即可。' },
+          { id: 'lotion', title: '💧 Atomy 經典保養五件組一定要一次買整套嗎？', desc: '不用喔！整套划算，但若家裡還有剩，也可以只單買自己最缺的化妝水或乳液。' },
           { id: 'body', title: '🌹 玫瑰舒緩噴霧與潤色護唇膏適合誰？', desc: '怕保養麻煩的人最愛！噴霧一噴就補水、護唇膏一擦就有好氣色，日常非常實用。' }
         ];
         quizHtml = `
@@ -1158,7 +1158,7 @@
           <div class="space-y-3 pt-3 border-t-2 border-[#E6DDD1]">
             <h3 class="text-lg font-extrabold text-[#0F766E]">🎯 陽台小互動：家裡原本的洗衣精還剩半瓶，你會怎麼選？</h3>
             <button type="button" onclick="pickBalcony('finish', true)" class="w-full text-left p-4 rounded-2xl border-2 text-base font-bold ${state.balconyChoice === 'finish' ? 'bg-[#F0FDF4] border-[#15803D]' : 'bg-white border-[#0F766E]'}">
-              🧺 先用完家裡這半瓶，把「艾多美濃縮衣物洗潔液」先記進補貨本
+              🧺 先用完家裡這半瓶，把「Atomy 濃縮衣物洗潔液」先記進補貨本
             </button>
             <button type="button" onclick="pickBalcony('keep', false)" class="w-full text-left p-4 rounded-2xl border-2 text-base font-bold ${state.balconyChoice === 'keep' ? 'bg-[#F0FDF4] border-[#15803D]' : 'bg-white border-[#C9B9A3]'}">
               🌿 目前慣用的很順手，暫時先不用換
@@ -1195,7 +1195,7 @@
     }
 
     // =========================================================================
-    // INTERACTIVE 3-RETAILER COMPARISON (全聯 / 家樂福 / 7-Eleven vs. 艾多美)
+    // INTERACTIVE 3-RETAILER COMPARISON (全聯 / 家樂福 / 7-Eleven vs. Atomy )
     // =========================================================================
     const RETAILERS = [
       {
@@ -1214,7 +1214,7 @@
         howCashbackSub: '（不能領現金）',
         whoEarns: '只能自己花錢集',
         expiry: '活動積分有檔期限制',
-        footnote: '* 貼心說明：全聯以一般基本消費滿百贈 3 點（10 點折 1 元，約 0.3%）為例；艾多美點數回饋以達標後匯入帳戶之平均估算為參考，實際依官方當期公告為準。'
+        footnote: '* 貼心說明：全聯以一般基本消費滿百贈 3 點（10 點折 1 元，約 0.3%）為例；Atomy 點數回饋以達標後匯入帳戶之平均估算為參考，實際依官方當期公告為準。'
       },
       {
         id: 'carrefour',
@@ -1232,7 +1232,7 @@
         howCashbackSub: '（不能領現金）',
         whoEarns: '只能自己花錢集',
         expiry: '點數有年度到期日',
-        footnote: '* 貼心說明：家樂福以一般會員每消費 1 元贈 1 點好康點（300 點折 1 元，約 0.33%）為例；艾多美點數回饋以達標後匯入帳戶之平均估算為參考，實際依官方當期公告為準。'
+        footnote: '* 貼心說明：家樂福以一般會員每消費 1 元贈 1 點好康點（300 點折 1 元，約 0.33%）為例；Atomy 點數回饋以達標後匯入帳戶之平均估算為參考，實際依官方當期公告為準。'
       },
       {
         id: 'seven',
@@ -1252,7 +1252,7 @@
         howCashbackSub: '（不能領現金）',
         whoEarns: '只能自己花錢集',
         expiry: '點數次年底到期歸零',
-        footnote: '* 貼心說明：7-Eleven 以一般消費 OPENPOINT 基本累點約 0.33%（1 點折 1 元）為例；艾多美點數回饋以達標後匯入帳戶之平均估算為參考，實際依官方當期公告為準。'
+        footnote: '* 貼心說明：7-Eleven 以一般消費 OPENPOINT 基本累點約 0.33%（1 點折 1 元）為例；Atomy 點數回饋以達標後匯入帳戶之平均估算為參考，實際依官方當期公告為準。'
       }
     ];
 
@@ -1305,9 +1305,9 @@
               <th class="w-[41%] p-3 bg-[#0F766E] border-b-2 border-l-2 border-[#0B5953] text-white text-center">
                 <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#78350F] text-xs sm:text-sm font-black shadow-sm mb-1">
                   <span>🏆</span>
-                  <span>艾多美勝出</span>
+                  <span>Atomy 勝出</span>
                 </div>
-                <div class="text-base sm:text-lg font-extrabold">艾多美會員</div>
+                <div class="text-base sm:text-lg font-extrabold">Atomy 會員</div>
               </th>
             </tr>
           </thead>
